@@ -16,10 +16,9 @@ user_pref("image.mem.decode_bytes_at_a_time", 65536);
 
 // === WEBRENDER & ACCELERAZIONE GRAFICA 2D/3D (Intel HD 620) ===
 user_pref("gfx.webrender.all", true);
-// NOTA BENE: gfx.webrender.compositor su Wayland + Intel iHD causa un bug noto di
-// disallineamento dello spazio colore (video YouTube rossi/viola su subsurfaces Wayland).
-// Deve rimanere 'false' affinché WebRender esegua il rendering dei frame video internamente.
-user_pref("gfx.webrender.compositor", false);
+// Subsurface Wayland per video: delega il compositing video a Hyprland riducendo carico CPU/GPU.
+// (Se su Intel iHD dovessi mai notare colori video alterati, reimposta a false)
+user_pref("gfx.webrender.compositor", true);
 user_pref("gfx.webrender.compositor.force-enabled", false);
 user_pref("gfx.webrender.precache-shaders", true);
 user_pref("gfx.webrender.program-binary-disk", true);
@@ -105,6 +104,7 @@ user_pref("browser.send_pings", false);
 // === TELEMETRIA & REPORTING (Disattivazione telemetria Dev Edition) ===
 user_pref("datareporting.policy.dataSubmissionEnabled", false);
 user_pref("datareporting.healthreport.uploadEnabled", false);
+user_pref("datareporting.usage.uploadEnabled", false);
 user_pref("toolkit.telemetry.unified", false);
 user_pref("toolkit.telemetry.enabled", false);
 user_pref("toolkit.telemetry.server", "data:,");
