@@ -41,6 +41,7 @@ Thinkpad-x280/
 │   └── config/                         # Configurazioni app utente (kitty, mpv, rofi)
 ├── scripts/
 │   ├── battery/                        # Script monitoraggio e alert stato batteria
+│   ├── streaming/                      # Script dirette PIP mpv (skytg24, telemia, bugalalla)
 │   ├── system/                         # Script manutenzione (update.sh, fix vari)
 │   └── wayland/                        # Overlay wob (volume, luminosità) e display control
 ├── packages/                           # Liste pacchetti ufficiali e AUR installati
@@ -88,6 +89,11 @@ Configurazione a caricamento istantaneo con parametri kernel studiati per la mas
 - Parametri: `quiet loglevel=3 i915.enable_psr=0 i915.enable_dpcd_backlight=3 i915.enable_fbc=1 8250.nr_uarts=0 tpm_tis.force=0 rootflags=noatime,commit=30 audit=0 nowatchdog`
 - Riduce scritture su NVMe (`noatime,commit=30`), elimina porte seriali legacy non presenti (`8250.nr_uarts=0`), disattiva il watchdog kernel per risparmiare cicli CPU e batteria.
 
+### 6. Dirette Streaming PIP (`scripts/streaming/`, `dotfiles/hypr/configs/`)
+Gli alias/funzioni `skytg24`, `telemia` e `bugalalla` in `.zshrc` avviano le rispettive dirette (`mpv` / `streamlink`) in modalità Picture-in-Picture flottante in alto a destra (`560×315` in `950, 48`):
+- **Regola Hyprland (`rules.lua`)**: Match diretto su `class = "^(mpv-pip)$"` (`--wayland-app-id=mpv-pip`) con `float = true`, opacità `1.0 override`, `no_blur = true` e `no_shadow = true`.
+- **Fix sfarfallio terminale (`appearance.lua` + script)**: Per evitare il lampeggio trasparente di `kitty` dovuto allo swallow nativo verso una finestra figlio floating, gli script impostano il titolo del terminale a `noswallow` (escluso tramite `swallow_exception_regex = "^(fly-kitty|noswallow)$"`), parcheggiano la finestra `kitty` su `special:swallow` tramite `hyprctl dispatch` e la ripristinano automaticamente sul workspace originale alla chiusura di `mpv`.
+
 ---
 
 ## 🚀 Guida al Ripristino / Installazione
@@ -121,6 +127,7 @@ Configurazione a caricamento istantaneo con parametri kernel studiati per la mas
 | `dotfiles/config/kitty/` | `~/.config/kitty/` |
 | `dotfiles/config/mpv/` | `~/.config/mpv/` |
 | `scripts/battery/`, `system/`, `wayland/` | `~/.local/bin/` |
+| `scripts/streaming/*.sh` | `~/` |
 
 ### C. Reinstallazione Pacchetti
 Per ripristinare esattamente i pacchetti presenti su questo sistema:

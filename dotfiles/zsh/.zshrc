@@ -214,9 +214,9 @@ alias vpn-status='pgrep -a openfortivpn'
 alias skytg24='bash ~/skytg24.sh'
 alias orbita="cd ~/.gemini/antigravity/scratch/server-dashboard && npm run dev"
 alias mpvhdmi='mpv --profile=hdmi'
-alias telemia='mpv https://playerssl.telemia.tv/fileadmin/hls/TelemiaHD/telemia85_mediachunks.m3u8'
+alias telemia='bash ~/telemia.sh'
 alias tmatrix='tmatrix -C blue -c default'
-bugalalla() { streamlink --player mpv https://twitch.tv/bugalalla "${1:-best}"; }
+bugalalla() { bash ~/bugalalla.sh "${1:-best}"; }
 # alias bugalalla='streamlink https://twitch.tv/bugalalla best'
 
 # ======================

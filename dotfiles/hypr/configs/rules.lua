@@ -135,7 +135,7 @@ hl.window_rule({
     match = { class = "^(kitty)$", workspace = "2" },
     float = true,
     size  = { 820, 560 },
-    move  = { 980, 150 },
+    move  = { 690, 150 },
 })
 
 -- ── fly-foot-write ───────────────────────────────────────────────────────────
@@ -182,17 +182,20 @@ hl.window_rule({
     match       = { class = "^(Anydesk)$", title = "^(AnyDesk)$" },
     float       = true,
     center      = true,
-    size        = { 1680, 920 },
+    size        = { 1360, 760 },
     opacity     = "1.0 override 1.0 override",
     border_size = 0,
 })
 
--- ── Sky TG24 (MPV floating PIP) ──────────────────────────────────────────────
+-- ── Dirette Streaming (MPV floating PIP: Sky TG24, Telemia, Bugalalla) ───────
 hl.window_rule({
-    match = { title = "^(Sky TG24 — Diretta)$" },
-    float = true,
-    size  = { 560, 315 },
-    move  = { 1330, 48 },
+    match     = { class = "^(mpv-pip)$" },
+    float     = true,
+    size      = { 560, 315 },
+    move      = { 950, 48 },
+    opacity   = "1.0 override 1.0 override",
+    no_blur   = true,
+    no_shadow = true,
 })
 
 -- ── GeForce NOW ──────────────────────────────────────────────────────────────
@@ -207,12 +210,12 @@ hl.window_rule({
     no_shortcuts_inhibit = true,
 })
 
--- Finestra Launcher (titolo "GeForce NOW"): floating 1440x900 centrata
+-- Finestra Launcher (titolo "GeForce NOW"): floating 1280x760 centrata
 hl.window_rule({
     match                = { class = "^([Gg]e[Ff]orce.*|geforcenow-electron)$", title = "^([Gg]e[Ff]orce [Nn][Oo][Ww])$" },
     fullscreen           = false,
     float                = true,
-    size                 = { 1440, 900 },
+    size                 = { 1280, 760 },
     center               = true,
     opacity              = "1.0 override 1.0 override",
     no_blur              = true,

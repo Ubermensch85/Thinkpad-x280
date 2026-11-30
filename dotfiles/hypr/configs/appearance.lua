@@ -57,6 +57,7 @@ hl.config({
         force_default_wallpaper  = 0,
         enable_swallow           = true,
         swallow_regex            = "^(kitty)$",
+        swallow_exception_regex  = "^(fly-kitty|noswallow)$",
         mouse_move_enables_dpms  = true,
         key_press_enables_dpms   = true,
         vrr                      = 0,
