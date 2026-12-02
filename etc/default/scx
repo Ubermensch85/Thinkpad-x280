@@ -1,0 +1,11 @@
+# Configuration for scx.service
+#
+# Available schedulers and documentation:
+# https://github.com/sched-ext/scx/blob/main/scheds/rust/README.md
+
+# Scheduler to launch.
+SCX_SCHEDULER=scx_lavd
+
+# Optional command-line arguments for the selected scheduler.
+# --autopilot dynamically adapts power mode based on system load (compatible with TLP).
+SCX_FLAGS='--autopilot'
