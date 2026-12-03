@@ -85,7 +85,7 @@ hl.window_rule({
 -- Caso speciale: Arch Info sovrascrive le dimensioni
 hl.window_rule({
     match  = { class = "^(floating_term)$", title = "^(Arch Info)$" },
-    size   = { 1020, 680 },
+    size   = { 660, 360 },
     center = true,
 })
 
@@ -174,6 +174,14 @@ hl.window_rule({
 -- ── Apostrophe (Editor Markdown) ──────────────────────────────────────────────
 hl.window_rule({
     match   = { class = "^(org\\.gnome\\.gitlab\\.somas\\.Apostrophe)$" },
+    opacity = "1.0 override 1.0 override",
+})
+
+-- ── MEGAsync (tutte le finestre floating e centrate per evitare layout deformati) ──
+hl.window_rule({
+    match   = { class = "^([Mm][Ee][Gg][Aa][Ss][Yy][Nn][Cc])$" },
+    float   = true,
+    center  = true,
     opacity = "1.0 override 1.0 override",
 })
 

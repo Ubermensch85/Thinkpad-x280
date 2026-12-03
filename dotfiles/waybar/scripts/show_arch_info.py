@@ -1,5 +1,21 @@
 #!/usr/bin/env python3
-import os, subprocess, sys, tty, termios, shutil, re
+import os, subprocess, sys, tty, termios, shutil, re, time
+
+# ─── PALETTE NORD MINIMAL ─────────────────────────────────────────────────────
+
+RESET   = "\033[0m"
+BOLD    = "\033[1m"
+DIM     = "\033[38;2;76;86;106m"     # Nord3  #4C566A
+FROST   = "\033[38;2;136;192;208m"   # Nord8  #88C0D0
+ACCENT  = "\033[38;2;0;168;255m"     # Electric Blue #00A8FF
+TEXT    = "\033[38;2;216;222;233m"   # Nord4  #D8DEE9
+BRIGHT  = "\033[38;2;236;239;244m"   # Nord6  #ECEFF4
+
+HIDE_CURSOR = "\033[?25l"
+SHOW_CURSOR = "\033[?25h"
+
+MAIN_SIZE = (660, 360)
+HELP_SIZE = (1020, 770)
 
 # ─── UTILITY ──────────────────────────────────────────────────────────────────
 
@@ -13,44 +29,33 @@ def getch():
         termios.tcsetattr(fd, termios.TCSADRAIN, old)
     return ch
 
-def cols():
-    return shutil.get_terminal_size((80, 24)).columns
+def term_size():
+    sz = shutil.get_terminal_size((68, 15))
+    return sz.columns, sz.lines
 
-# Regex più robusta per ANSI escape codes
 ANSI_ESCAPE = re.compile(r'\x1B(?:[@-Z\\-_]|\[[0-?]*[ -/]*[@-~])')
 def vlen(s):
     return len(ANSI_ESCAPE.sub('', s))
 
-# ─── SYSTEM INFO ──────────────────────────────────────────────────────────────
-
-def get_sys_info():
+def resize_window(w, h):
     try:
-        # Tenta di prendere l'IP da wlan0 o eth0
-        ip = subprocess.check_output(
-            "ip -4 a show wlan0 2>/dev/null | grep 'inet ' | awk '{print $2}' | cut -d/ -f1",
-            shell=True).decode().strip()
-        if not ip:
-            ip = subprocess.check_output(
-                "ip -4 a show eth0 2>/dev/null | grep 'inet ' | awk '{print $2}' | cut -d/ -f1",
-                shell=True).decode().strip()
-    except:
-        ip = "Offline"
-    
-    if not ip: ip = "Offline"
+        subprocess.run(
+            ["hyprctl", "--batch", f"dispatch resizeactive exact {w} {h} ; dispatch centerwindow"],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            timeout=1,
+        )
+        time.sleep(0.06)
+    except Exception:
+        pass
 
-    try:
-        boot = subprocess.check_output(
-            "systemd-analyze 2>/dev/null | awk -F'=' '{print $2}' | awk '{print $1}'",
-            shell=True).decode().strip()
-    except:
-        boot = "N/A"
-    
-    return f"\n\033[1;36m Boot:\033[0m {boot}s  |  \033[1;32m IP:\033[0m {ip}"
+def divider(w):
+    return f" {DIM}{'─' * max(10, w - 2)}{RESET}"
 
 # ─── KEYBINDINGS ──────────────────────────────────────────────────────────────
 
-BINDS = {
-    "APP": [
+BINDS_LEFT = [
+    ("APP", [
         ("SUPER + RETURN",      "Kitty (terminale)"),
         ("SUPER + B",           "Firefox HW Accel"),
         ("SUPER + C",           "Librewolf HW Accel"),
@@ -59,39 +64,29 @@ BINDS = {
         ("SUPER + N",           "Nemo (file manager)"),
         ("SUPER + M",           "Nota (script Alacritty)"),
         ("SUPER + SHIFT + A",   "Ghostwriter (markdown)"),
+        ("SUPER + S",           "Apostrophe (markdown)"),
         ("F9",                  "Edita Hyprland Config"),
-    ],
-    "SISTEMA": [
-        ("SUPER + Q",           "Chiudi finestra attiva"),
-        ("SUPER + E",           "Esci da Hyprland"),
-        ("SUPER + ESC",         "Reboot"),
-        ("SUPER + DELETE",      "Poweroff"),
-        ("SUPER + R",           "Ricarica config Hyprland"),
-        ("SUPER + I",           "Controlla batteria (root)"),
-        ("SUPER + PRINT",       "Screenshot area (grimblast)"),
-    ],
-    "FINESTRE": [
+    ]),
+    ("FINESTRE", [
         ("SUPER + F",           "Fullscreen"),
         ("SUPER + O",           "Toggle Float (centra/resize)"),
         ("SUPER + P",           "Pseudo Tiling"),
         ("SUPER + W",           "Toggle display"),
         ("SUPER + A",           "Toggle Waybar"),
-        ("SUPER + S",           "Screensaver (hyprdvd)"),
         ("SUPER + SHIFT + S",   "Sposta → special:magic"),
         ("SUPER + `",           "Toggle special:magic"),
         ("SUPER + SHIFT + M",   "Toggle note (special)"),
-    ],
-    "SPOSTAMENTO": [
+    ]),
+    ("SPOSTAMENTO", [
         ("SUPER + H/J/K/L",     "Sposta finestra (L/D/U/R)"),
         ("SUPER + LMB drag",    "Trascina finestra"),
         ("SUPER + RMB drag",    "Ridimensiona finestra"),
         ("SUPER + scroll",      "Workspace ±1"),
-    ],
-    "WORKSPACE": [
-        ("SUPER + 1-9 / 0",     "Vai al workspace 1-10"),
-        ("SUPER + SHIFT + 1-9", "Sposta finestra → WS N"),
-    ],
-    "AUDIO & LUCE": [
+    ]),
+]
+
+BINDS_RIGHT = [
+    ("AUDIO & LUCE", [
         ("F1 / XF86Mute",       "Mute audio"),
         ("F2 / XF86VolDown",    "Volume giù"),
         ("F3 / XF86VolUp",      "Volume su"),
@@ -102,97 +97,117 @@ BINDS = {
         ("SUPER + F10",         "Toggle Bluetooth"),
         ("SUPER + F11",         "DPMS off (1s delay)"),
         ("SUPER + F12",         "DPMS on"),
-    ],
-}
+    ]),
+    ("SISTEMA", [
+        ("SUPER + Q",           "Chiudi finestra attiva"),
+        ("SUPER + E",           "Esci da Hyprland"),
+        ("SUPER + ESC",         "Reboot"),
+        ("SUPER + DELETE",      "Poweroff"),
+        ("SUPER + R",           "Ricarica config Hyprland"),
+        ("SUPER + I",           "Controlla batteria (root)"),
+        ("SUPER + PRINT",       "Screenshot area (grimblast)"),
+    ]),
+    ("WORKSPACE", [
+        ("SUPER + 1-9 / 0",     "Vai al workspace 1-10"),
+        ("SUPER + SHIFT + 1-9", "Sposta finestra → WS N"),
+    ]),
+]
 
 # ─── HELP VIEW ────────────────────────────────────────────────────────────────
 
-def render_section(name, binds):
-    lines = []
-    lines.append(f"\033[1;4;37m{name}\033[0m")
+def render_section(name, binds, is_last=False):
+    lines = [f"{BOLD}{ACCENT}{name}{RESET}"]
     for key, desc in binds:
-        # Padding fisso per la colonna dei tasti
-        pad = max(1, 22 - len(key))
-        lines.append(f"  \033[1;33m{key}\033[0m{' ' * pad}\033[36m{desc}\033[0m")
-    lines.append("") # Riga vuota tra sezioni
+        pad = max(1, 20 - len(key))
+        lines.append(f"{FROST}{key}{RESET}{' ' * pad}{TEXT}{desc}{RESET}")
+    if not is_last:
+        lines.append("")
     return lines
 
 def show_help():
+    resize_window(*HELP_SIZE)
     os.system('clear')
-    w = cols()
-    
-    title = " HYPRLAND KEYBINDINGS "
-    print(f"\033[1;35m{'═' * w}\033[0m")
-    print(f"\033[1;35m{title.center(w)}\033[0m")
-    print(f"\033[1;35m{'═' * w}\033[0m")
+    w, _ = term_size()
 
-    sections = list(BINDS.items())
-    # Aumentiamo la soglia a 110 per sicurezza
-    use_two_cols = w >= 110
+    print(f" {BOLD}{BRIGHT}HYPRLAND KEYBINDINGS{RESET}")
+    print(divider(w))
 
-    all_left_lines = []
-    all_right_lines = []
+    use_two_cols = w >= 96
 
     if use_two_cols:
-        mid = (len(sections) + 1) // 2
-        for name, binds in sections[:mid]:
-            all_left_lines.extend(render_section(name, binds))
-        for name, binds in sections[mid:]:
-            all_right_lines.extend(render_section(name, binds))
-        
-        max_rows = max(len(all_left_lines), len(all_right_lines))
-        all_left_lines += [""] * (max_rows - len(all_left_lines))
-        all_right_lines += [""] * (max_rows - len(all_right_lines))
-        
-        col_w = (w // 2) - 2
-        sep = "\033[90m│\033[0m"
-        
-        for l, r in zip(all_left_lines, all_right_lines):
-            # Calcolo spazio per far stare la riga senza wrappare
-            left_visible_len = vlen(l)
-            padding = " " * max(0, col_w - left_visible_len)
+        left_lines = []
+        for i, (name, binds) in enumerate(BINDS_LEFT):
+            left_lines.extend(render_section(name, binds, is_last=(i == len(BINDS_LEFT) - 1)))
+
+        right_lines = []
+        for i, (name, binds) in enumerate(BINDS_RIGHT):
+            right_lines.extend(render_section(name, binds, is_last=(i == len(BINDS_RIGHT) - 1)))
+
+        max_rows = max(len(left_lines), len(right_lines))
+        left_lines  += [""] * (max_rows - len(left_lines))
+        right_lines += [""] * (max_rows - len(right_lines))
+
+        col_w = (w - 5) // 2
+        sep = f"{DIM}│{RESET}"
+
+        for l, r in zip(left_lines, right_lines):
+            padding = " " * max(0, col_w - vlen(l))
             print(f" {l}{padding} {sep} {r}")
     else:
-        for name, binds in sections:
-            for line in render_section(name, binds):
+        all_sections = BINDS_LEFT + BINDS_RIGHT
+        for i, (name, binds) in enumerate(all_sections):
+            for line in render_section(name, binds, is_last=(i == len(all_sections) - 1)):
                 print(f" {line}")
 
-    print(f"\033[1;35m{'═' * w}\033[0m")
-    print("\033[90m  Premere un tasto per tornare...\033[0m")
+    print(divider(w))
+    print(f" {DIM}Premi un tasto per tornare{RESET}", end="", flush=True)
     getch()
+    resize_window(*MAIN_SIZE)
 
 # ─── MAIN LOOP ────────────────────────────────────────────────────────────────
 
 def main_loop():
-    logo_path = os.path.expanduser("~/Immagini/Specchietto.png")
-    while True:
-        os.system('clear')
-        w = cols()
-        logo_w = max(25, min(45, w // 3))
-        
-        cmd = [
-            "fastfetch",
-            "--logo", logo_path,
-            "--logo-type", "kitty",
-            "--logo-width", str(logo_w),
-            "--logo-height", "13",
-            "--logo-preserve-aspect-ratio", "true"
-        ]
-        
-        subprocess.run(cmd)
-        print(get_sys_info())
-        print(f"\n\033[1;33m[q]\033[0m Esci  |  \033[1;32m[h]\033[0m Keybindings")
+    sys.stdout.write(HIDE_CURSOR)
+    sys.stdout.flush()
+    try:
+        time.sleep(0.05)
+        while True:
+            w, h = term_size()
 
-        ch = getch().lower()
-        if ch in ('q', '\x03'):
+            content_w = 56
+            content_h = 12
+
+            pad_left = max(2, (w - content_w) // 2)
+            pad_top  = max(1, (h - content_h) // 2)
+
             os.system('clear')
-            break
-        elif ch == 'h':
-            show_help()
+            if pad_top > 0:
+                print("\n" * (pad_top - 1))
+
+            subprocess.run(["fastfetch", "--logo-padding-left", str(pad_left)])
+
+            footer = f"{FROST}[q]{RESET} {DIM}Esci{RESET}   {DIM}·{RESET}   {FROST}[h]{RESET} {DIM}Keybindings{RESET}"
+            msg_pad = max(2, (w - vlen(footer)) // 2)
+            print()
+            print(f"{' ' * msg_pad}{footer}", end="", flush=True)
+
+            ch = getch().lower()
+            if ch in ('q', '\x1b', '\x03'):
+                os.system('clear')
+                break
+            elif ch == 'h':
+                show_help()
+    finally:
+        sys.stdout.write(SHOW_CURSOR)
+        sys.stdout.flush()
 
 if __name__ == "__main__":
     if os.environ.get("TERM") != "xterm-kitty":
-        subprocess.run(['kitty', '--class', 'floating_term', '--title', 'Arch Info',
-                        'python3', __file__])
+        subprocess.run([
+            'kitty',
+            '--class', 'floating_term',
+            '--title', 'Arch Info',
+            'python3', __file__,
+        ])
     else:
         main_loop()
