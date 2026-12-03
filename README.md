@@ -65,7 +65,8 @@ I ThinkPad dispongono di controller di carica avanzati supportati dal kernel. Le
 - **`enable_psr=0`**: Disattiva il *Panel Self Refresh*, evitando il noto freeze/sfarfallio del display che affligge le GPU integrate Intel di 8ª generazione su Wayland.
 - **`enable_dpcd_backlight=3`**: Abilita il controllo della luminosità nativo via DPCD.
 - **Profilo ICC (`assets/icc/x280-lcd.icc`)**: Profilo colore ottimizzato per il pannello IPS AUO B125HAN02.2 con Black Point Compensation (BPC) per eliminare il black crush, abbinato alla calibrazione giorno/notte a luminanza preservata in `display-control` (attivabile con la scorciatoia `Win + W` o clic su Waybar).
-- **Gestione Monitor Esterni / TV 4K (`dotfiles/hypr/configs/monitors.lua`)**: Configurazione automatica con negoziazione dinamica della risoluzione (`preferred`) e scala HiDPI `2` per televisori 4K (43"–50") collegati via HDMI (`HDMI-A-1`/`HDMI-A-2`) o USB-C Thunderbolt (`DP-2`), isolando il profilo colore calibrato sul solo display integrato.
+- **Gestione Monitor Esterni / TV 4K (`dotfiles/hypr/configs/monitors.lua`)**: Configurazione automatica con negoziazione dinamica della risoluzione (`preferred`, es. `3840x2160@60Hz` HDMI 2.0 su TV 4K Hisense) e scala HiDPI `2` per televisori 4K (43"–50") collegati via HDMI (`HDMI-A-1`/`HDMI-A-2`) o USB-C Thunderbolt (`DP-2`), isolando il profilo colore calibrato sul solo display integrato.
+- **Clamshell Mode su Coperchio (`dotfiles/hypr/configs/binds.lua`)**: Gestione nativa in Hyprland Lua degli eventi `switch:on:Lid Switch` e `switch:off:Lid Switch`: alla chiusura del coperchio disattiva `eDP-1` (`hl.monitor({ output = "eDP-1", disabled = true })`) **solo se è collegato un monitor esterno** (liberando CRTC e risorse GPU sulla Intel HD 620), e alla riapertura ripristina `eDP-1` con scaling `1.25` e profilo ICC tramite `hyprctl reload`.
 
 ### 3. Audio ThinkPad ALC257 & Ottimizzazione Software DSP
 I portatili ThinkPad con codec Realtek ALC257 soffrono tipicamente di volume percepito molto basso, audio gracchiante ad alto volume per risonanza della scocca e limitazioni fisiche degli altoparlanti da 1W:
@@ -73,6 +74,9 @@ I portatili ThinkPad con codec Realtek ALC257 soffrono tipicamente di volume per
   - Forza `model=alc257-lenovo` sul driver `snd-hda-intel`.
   - Disabilita il power-save intermittente (`power_save=0`) che causava ritardi e click/pop all'attivazione del flusso audio.
   - Corregge l'allineamento buffer (`position_fix=1`) per prevenire xrun/desync audio.
+- **PipeWire Smart Filter EQ (`dotfiles/config/pipewire/pipewire.conf.d/10-thinkpad-x280-eq.conf`)**:
+  - Catena filtri dedicata agli altoparlanti integrati (passa-alto a 95 Hz + boost moderati su calore 250 Hz, dialoghi 1.8 kHz e chiarezza 6.5 kHz).
+  - Configurata come **WirePlumber Smart Filter** (`filter.smart = true`, mirata esclusivamente a `alsa_output.pci-0000_00_1f.3.analog-stereo`): in questo modo l'audio verso TV 4K / HDMI (`hdmi-stereo`) bypassa automaticamente l'equalizzatore del portatile senza tagliare i bassi, mentre l'EQ si riattiva in automatico scollegando il cavo HDMI.
 - **MPV (`dotfiles/config/mpv/`)**:
   - Filtri `dynaudnorm` + `highpass=f=120` in `mpv.conf` per livellamento dinamico automatico del parlato nei film/video (+12 dB max senza clipping).
   - Tasto rapido `n` in `input.conf` per commutare i filtri al volo quando si collegano cuffie.

@@ -97,3 +97,14 @@ hl.bind(mainMod .. " + F11", function()
     end, { timeout = 1000, type = "oneshot" })
 end)
 hl.bind(mainMod .. " + F12", hl.dsp.dpms({ action = "enable" }))
+
+-- ── Coperchio Laptop (Clamshell mode con TV/monitor esterno) ──────────────────
+-- Disattiva eDP-1 alla chiusura solo se è collegato un monitor esterno (es. TV 4K)
+hl.bind("switch:on:Lid Switch", function()
+    if #hl.get_monitors() > 1 then
+        hl.monitor({ output = "eDP-1", disabled = true })
+    end
+end, { locked = true })
+
+-- Riattiva eDP-1 (con profilo ICC e scaling) alla riapertura del coperchio
+hl.bind("switch:off:Lid Switch", hl.dsp.exec_cmd("hyprctl reload"), { locked = true })

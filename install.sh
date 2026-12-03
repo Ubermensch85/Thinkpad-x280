@@ -45,6 +45,13 @@ install_user_dotfiles() {
         echo "  [+] Rofi configurato in ~/.config/rofi"
     fi
 
+    # PipeWire (Smart Filter EQ ThinkPad X280)
+    if [ -d "$REPO_DIR/dotfiles/config/pipewire" ]; then
+        mkdir -p "$HOME/.config/pipewire"
+        cp -rn "$REPO_DIR/dotfiles/config/pipewire/"* "$HOME/.config/pipewire/"
+        echo "  [+] PipeWire EQ configurato in ~/.config/pipewire"
+    fi
+
     # Firefox Developer Edition (user.js anti-clipping & hwaccel)
     if [ -f "$REPO_DIR/dotfiles/firefox/user.js" ]; then
         for profile in "$HOME/.mozilla/firefox/"*.dev-edition-default; do
