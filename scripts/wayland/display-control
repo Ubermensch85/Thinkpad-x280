@@ -1,19 +1,25 @@
 #!/bin/bash
-# ThinkPad X280 - Gestione e calibrazione display (Wayland / Hyprland)
+# ThinkPad X280 - Gestione filtro luce blu nativo (Wayland / hyprsunset)
 # Controllato da Win + W (toggle) e all'avvio da execs.lua (init)
 
 STATE_FILE=~/.cache/display_state
 
+ensure_daemon() {
+    if ! pgrep -x hyprsunset >/dev/null 2>&1; then
+        systemctl --user start hyprsunset.service 2>/dev/null || (hyprsunset & disown)
+        sleep 0.3
+    fi
+}
+
 apply_settings() {
-    # Elimina eventuali vecchi processi gammastep non supportati da Hyprland 0.57
-    pkill -x gammastep 2>/dev/null || true
+    ensure_daemon
 
     if [[ $1 == "night" ]]; then
-        # Modalità Notte: filtro luce blu riposante nativo (4000K)
-        hyprshade on blue-light-filter 2>/dev/null || true
+        # Modalità Notte: filtro luce blu nativo CTM/gamma (4000K, zero overhead shader)
+        hyprctl hyprsunset temperature 4000 >/dev/null 2>&1 || true
     else
-        # Modalità Giorno: calibrazione bilanciata per pannello AUO B125HAN02.2 (D65)
-        hyprshade on day-calibration 2>/dev/null || true
+        # Modalità Giorno: matrice identità (preserva il profilo ICC calibrato AUO B125HAN02.2)
+        hyprctl hyprsunset identity >/dev/null 2>&1 || true
     fi
 
     echo "$1" > "$STATE_FILE"
@@ -27,14 +33,14 @@ case "$1" in
         current=$(cat "$STATE_FILE" 2>/dev/null || echo "day")
         if [[ $current == "day" ]]; then
             apply_settings "night"
-            notify-send "Filtro Luce Blu" "ATTIVO (4000K Notte) 🌙" \
+            notify-send "Filtro Luce Blu" "ATTIVO (4000K Notte — hyprsunset) 🌙" \
                 -h string:x-canonical-private-synchronous:display_mode
         else
             apply_settings "day"
-            notify-send "Filtro Luce Blu" "DISATTIVO (6500K Giorno Calibrato) ☀️" \
+            notify-send "Filtro Luce Blu" "DISATTIVO (Profilo ICC Giorno) ☀️" \
                 -h string:x-canonical-private-synchronous:display_mode
         fi
-        
+
         pkill -RTMIN+8 waybar 2>/dev/null || true
         ;;
 esac

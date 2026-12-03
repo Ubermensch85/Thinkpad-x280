@@ -35,10 +35,10 @@ Thinkpad-x280/
 │       ├── sudoers                     # Regole privilegi
 │       └── kernel_x280.config          # Configurazione kernel personalizzato per X280
 ├── dotfiles/
-│   ├── hypr/                           # Hyprland compositor (Lua config, binds, shader)
+│   ├── hypr/                           # Hyprland compositor (Lua config, hypridle, hyprlock, hyprsunset)
 │   ├── waybar/                         # Waybar status bar (config, stili, script)
 │   ├── zsh/                            # Shell ZSH (.zshrc, alias, prompt)
-│   └── config/                         # Configurazioni app utente (kitty, mpv, rofi)
+│   └── config/                         # Configurazioni app utente (kitty, mpv, mako, mimeapps)
 ├── scripts/
 │   ├── battery/                        # Script monitoraggio e alert stato batteria
 │   ├── streaming/                      # Script dirette PIP mpv (skytg24, telemia, bugalalla)
@@ -64,7 +64,7 @@ I ThinkPad dispongono di controller di carica avanzati supportati dal kernel. Le
 - **`enable_fbc=1`**: Attiva il *Framebuffer Compression* per ridurre i consumi energetici dello schermo.
 - **`enable_psr=0`**: Disattiva il *Panel Self Refresh*, evitando il noto freeze/sfarfallio del display che affligge le GPU integrate Intel di 8ª generazione su Wayland.
 - **`enable_dpcd_backlight=3`**: Abilita il controllo della luminosità nativo via DPCD.
-- **Profilo ICC (`assets/icc/x280-lcd.icc`)**: Profilo colore ottimizzato per il pannello IPS AUO B125HAN02.2 con Black Point Compensation (BPC) per eliminare il black crush, abbinato alla calibrazione giorno/notte a luminanza preservata in `display-control` (attivabile con la scorciatoia `Win + W` o clic su Waybar).
+- **Profilo ICC (`assets/icc/x280-lcd.icc`)**: Profilo colore ottimizzato per il pannello IPS AUO B125HAN02.2 con Black Point Compensation (BPC) per eliminare il black crush, abbinato al filtro luce blu nativo **`hyprsunset`** (`dotfiles/hypr/hyprsunset.conf`, CTM/gamma hardware senza overhead shader) gestito da `scripts/wayland/display-control` (attivabile con `Win + W` o clic su Waybar).
 - **Gestione Monitor Esterni / TV 4K (`dotfiles/hypr/configs/monitors.lua`)**: Configurazione automatica con negoziazione dinamica della risoluzione (`preferred`, es. `3840x2160@60Hz` HDMI 2.0 su TV 4K Hisense) e scala HiDPI `2` per televisori 4K (43"–50") collegati via HDMI (`HDMI-A-1`/`HDMI-A-2`) o USB-C Thunderbolt (`DP-2`), isolando il profilo colore calibrato sul solo display integrato.
 - **Clamshell Mode su Coperchio (`dotfiles/hypr/configs/binds.lua`)**: Gestione nativa in Hyprland Lua degli eventi `switch:on:Lid Switch` e `switch:off:Lid Switch`: alla chiusura del coperchio disattiva `eDP-1` (`hl.monitor({ output = "eDP-1", disabled = true })`) **solo se è collegato un monitor esterno** (liberando CRTC e risorse GPU sulla Intel HD 620), e alla riapertura ripristina `eDP-1` con scaling `1.25` e profilo ICC tramite `hyprctl reload`.
 
@@ -97,6 +97,14 @@ Configurazione a caricamento istantaneo con parametri kernel studiati per la mas
 Gli alias/funzioni `skytg24`, `telemia` e `bugalalla` in `.zshrc` avviano le rispettive dirette (`mpv` / `streamlink`) in modalità Picture-in-Picture flottante in alto a destra (`560×315` in `950, 48`):
 - **Regola Hyprland (`rules.lua`)**: Match diretto su `class = "^(mpv-pip)$"` (`--wayland-app-id=mpv-pip`) con `float = true`, opacità `1.0 override`, `no_blur = true` e `no_shadow = true`.
 - **Fix sfarfallio terminale (`appearance.lua` + script)**: Per evitare il lampeggio trasparente di `kitty` dovuto allo swallow nativo verso una finestra figlio floating, gli script impostano il titolo del terminale a `noswallow` (escluso tramite `swallow_exception_regex = "^(fly-kitty|noswallow)$"`), parcheggiano la finestra `kitty` su `special:swallow` tramite `hyprctl dispatch` e la ripristinano automaticamente sul workspace originale alla chiusura di `mpv`.
+
+### 7. Ecosistema Nativo Hyprland & Wayland (`dotfiles/hypr/`, `scripts/system/apply-wayland-migration.sh`)
+Per ridurre i consumi di RAM/batteria sull'X280 ed eliminare dipendenze X11/XWayland e GTK/KDE ridondanti, i componenti di sessione sono unificati sullo stack nativo Hyprland (`hyprtoolkit` + `systemd --user`), mantenendo **Atril** (PDF) e **Nemo** (file manager GUI):
+- **Servizi utente systemd (`systemctl --user`)**: `hyprpaper.service`, `hyprsunset.service`, `hyprpolkitagent.service`, `hypridle.service` avviati automaticamente tramite `graphical-session.target` da `start-hyprland`.
+- **Launcher & Appunti**: `hyprlauncher -d` (daemon IPC istantaneo su `SUPER + D`, al posto di `wofi`/`rofi`) e `cliphist` (`SUPER + V` con `fzf` in `kitty` floating).
+- **Idle & Lockscreen**: `hypridle` (`dotfiles/hypr/hypridle.conf`: dimming a 2.5 min, lock a 5 min, DPMS off a 5.5 min, suspend a 15 min) + `hyprlock` (`dotfiles/hypr/hyprlock.conf`, tema Nord + Electric Blue, blocco manuale con `SUPER + CTRL + L`).
+- **Sessione, Audio, Screenshot e Media**: `hyprshutdown` (chiusura pulita dei client Wayland su `SUPER + E` / `Escape` / `Delete`), `hyprpwcenter` (mixer PipeWire da Waybar al posto di `pavucontrol`), `hyprshot` (`SUPER + Print` / `SUPER + SHIFT + Print` al posto di `grimblast-git`), `imv` (visualizzatore immagini Wayland nativo al posto di `feh`/`gthumb`) e scratchpad `Nota` unificato su `kitty` (`dotfiles/config/kitty/nota.conf` + `scripts/wayland/nota.sh`, rimuovendo `alacritty`).
+- **Pulizia residui**: rimozione di `xiccd` (demone ICC X11), `gammastep`, `hyprshade`, `neofetch-git`, `connman` e `dhcpcd`.
 
 ---
 

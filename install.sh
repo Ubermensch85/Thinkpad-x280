@@ -38,11 +38,10 @@ install_user_dotfiles() {
         echo "  [+] MPV configurato in ~/.config/mpv"
     fi
 
-    # Rofi
-    if [ -d "$REPO_DIR/dotfiles/config/rofi" ]; then
-        mkdir -p "$HOME/.config/rofi"
-        cp -rn "$REPO_DIR/dotfiles/config/rofi/"* "$HOME/.config/rofi/"
-        echo "  [+] Rofi configurato in ~/.config/rofi"
+    # Associazioni MIME (imv, Firefox Dev Edition, Nemo, Atril)
+    if [ -f "$REPO_DIR/dotfiles/config/mimeapps.list" ]; then
+        cp -u "$REPO_DIR/dotfiles/config/mimeapps.list" "$HOME/.config/mimeapps.list"
+        echo "  [+] mimeapps.list aggiornato in ~/.config/mimeapps.list"
     fi
 
     # PipeWire (Smart Filter EQ ThinkPad X280)

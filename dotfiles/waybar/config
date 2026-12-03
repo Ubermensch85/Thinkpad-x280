@@ -31,9 +31,7 @@
         "backlight",
         "pulseaudio",
         "custom/battery",
-        "network",
-        "network#vpn",
-        "network#proton",
+        "custom/network",
         "tray",
         "clock"
     ],
@@ -69,7 +67,7 @@
         "format": "<span size='large'>󰮯</span>    {}",
         "interval": 3600,
         "exec": "/usr/local/bin/check-updates.sh",
-        "on-click": "kitty --class kitty-update -e zsh -c 'sudo ~/update.sh; echo \"Premi Enter per chiudere...\"; read -r'",
+        "on-click": "kitty --class kitty-update -e zsh -c 'sudo ~/Scripts/update.sh; echo \"Premi Enter per chiudere...\"; read -r'",
         "on-click-right": "pkill -RTMIN+7 waybar",
         "signal": 7
     },
@@ -135,7 +133,7 @@
             "car": "",
             "default": ["", "", ""]
         },
-        "on-click": "pavucontrol",
+        "on-click": "hyprpwcenter",
         "on-click-right": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
         "tooltip-format": "Volume: {volume}%"
     },
@@ -149,32 +147,13 @@
     },
 
     // ── Rete e Connessioni VPN ────────────────────────────────────────────────
-    "network": {
-        "format-wifi": "󰤨 ",
-        "format-ethernet": "󰈀 ",
-        "format-disconnected": "󰤮 ",
-        "format-linked": "󰤨 ",
-        "format": "",
-        "tooltip-format-wifi": "WiFi: {essid}\nSegnale: {signalStrength}%\nIP: {ipaddr}",
-        "tooltip-format-ethernet": "Ethernet: {ifname}\nIP: {ipaddr}",
-        "tooltip-format-disconnected": "Nessuna connessione di rete",
+    "custom/network": {
+        "exec": "~/.config/waybar/scripts/network_status.sh",
+        "return-type": "json",
+        "interval": 3,
+        "format": "{}",
+        "tooltip": true,
         "on-click": "kitty --class kitty-nmtui -e nmtui"
-    },
-
-    "network#vpn": {
-        "interface": "ppp0",
-        "format": "󰌆 VPN",
-        "format-disconnected": "",
-        "tooltip-format": "openfortivpn\nIP: {ipaddr}",
-        "tooltip-format-disconnected": ""
-    },
-
-    "network#proton": {
-        "interface": "proton0",
-        "format": "󰌆 VPN",
-        "format-disconnected": "",
-        "tooltip-format": "ProtonVPN\nIP: {ipaddr}",
-        "tooltip-format-disconnected": ""
     },
 
     // ── Tray e Orologio ───────────────────────────────────────────────────────

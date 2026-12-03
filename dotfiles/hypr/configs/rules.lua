@@ -67,10 +67,11 @@ hl.window_rule({
 -- SISTEMA E UTILITY
 -- ════════════════════════════════════════════════════════════════════════════
 
--- ── Polkit Authentication Agent ──────────────────────────────────────────────
+-- ── Polkit Authentication Agent (hyprpolkitagent) ────────────────────────────
 hl.window_rule({
-    match = { class = "^(org.kde.polkit-kde-authentication-agent-1)$" },
-    float = true,
+    match  = { class = "^(hyprpolkitagent|org\\.hyprland\\.hyprpolkitagent)$" },
+    float  = true,
+    center = true,
 })
 
 -- ── Floating Terminal generico ───────────────────────────────────────────────
@@ -113,15 +114,15 @@ hl.window_rule({
     center = true,
 })
 
--- ── Pavucontrol (Mixer audio PulseAudio/PipeWire) ────────────────────────────
+-- ── Hyprpwcenter (Mixer audio nativo PipeWire) ───────────────────────────────
 hl.window_rule({
-    match  = { class = "^(pavucontrol|org.pulseaudio.pavucontrol)$" },
+    match  = { class = "^(hyprpwcenter|org\\.hyprland\\.hyprpwcenter)$" },
     float  = true,
     size   = { 820, 560 },
     center = true,
 })
 
--- ── Nota (Scratchpad veloce Alacritty) ────────────────────────────────────────
+-- ── Nota (Scratchpad veloce Kitty) ────────────────────────────────────────────
 hl.window_rule({
     match     = { class = "^(Nota)$" },
     float     = true,
@@ -264,7 +265,7 @@ hl.window_rule({
 })
 
 -- ════════════════════════════════════════════════════════════════════════════
--- LAYER RULES (Frosted Glass / Blur su Waybar, Wofi e Mako)
+-- LAYER RULES (Frosted Glass / Blur su Waybar, Hyprlauncher e Mako)
 -- ════════════════════════════════════════════════════════════════════════════
 
 hl.layer_rule({
@@ -275,8 +276,8 @@ hl.layer_rule({
 })
 
 hl.layer_rule({
-    name         = "wofi-blur",
-    match        = { namespace = "^wofi$" },
+    name         = "hyprlauncher-blur",
+    match        = { namespace = "^hyprlauncher$" },
     blur         = true,
     ignore_alpha = 0.5,
 })
