@@ -12,15 +12,11 @@ downgrade
 flent
 gfn-electron-bin
 gpk-bin
-grimblast-git
-hyprdvd
-hyprshade
 idevicerestore-git
-linux-xanmod-edge-linux-bin-x64v3
-linux-xanmod-edge-linux-headers-bin-x64v3
+linux-xanmod-linux-bin-x64v3
+linux-xanmod-linux-headers-bin-x64v3
 modprobed-db
 nameinator
-neofetch-git
 nordic-theme
 notify-send.sh
 ookla-speedtest-bin
