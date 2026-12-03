@@ -279,7 +279,9 @@ hl.layer_rule({
     name         = "hyprlauncher-blur",
     match        = { namespace = "^hyprlauncher$" },
     blur         = true,
-    ignore_alpha = 0.5,
+    ignore_alpha = 0.1,
+    dim_around   = true,
+    animation    = "popin 85%",
 })
 
 hl.layer_rule({
