@@ -100,9 +100,9 @@ Gli alias/funzioni `skytg24`, `telemia` e `bugalalla` in `.zshrc` avviano le ris
 
 ### 7. Ecosistema Nativo Hyprland & Wayland (`dotfiles/hypr/`, `scripts/system/apply-wayland-migration.sh`)
 Per ridurre i consumi di RAM/batteria sull'X280 ed eliminare dipendenze X11/XWayland e GTK/KDE ridondanti, i componenti di sessione sono unificati sullo stack nativo Hyprland (`hyprtoolkit` + `systemd --user`), mantenendo **Atril** (PDF) e **Nemo** (file manager GUI):
-- **Servizi utente systemd (`systemctl --user`)**: `hyprpaper.service`, `hyprsunset.service`, `hyprpolkitagent.service`, `hypridle.service` avviati automaticamente tramite `graphical-session.target` da `start-hyprland`.
+- **Servizi utente systemd (`systemctl --user`)**: `hyprpaper.service`, `hyprsunset.service`, `hyprpolkitagent.service` avviati automaticamente tramite `graphical-session.target` da `start-hyprland`.
 - **Launcher & Appunti**: `hyprlauncher -d` (daemon IPC istantaneo su `SUPER + D`, al posto di `wofi`/`rofi`) e `cliphist` (`SUPER + V` con `fzf` in `kitty` floating).
-- **Idle & Lockscreen**: `hypridle` (`dotfiles/hypr/hypridle.conf`: dimming a 2.5 min, lock a 5 min, DPMS off a 5.5 min, suspend a 15 min) + `hyprlock` (`dotfiles/hypr/hyprlock.conf`, tema Nord + Electric Blue, blocco manuale con `SUPER + CTRL + L`).
+- **Lockscreen**: `hyprlock` (`dotfiles/hypr/hyprlock.conf`, tema Nord + Electric Blue, blocco esclusivamente manuale con `SUPER + CTRL + L`; `hypridle.service` disabilitato).
 - **Sessione, Audio, Screenshot e Media**: `hyprshutdown` (chiusura pulita dei client Wayland su `SUPER + E` / `Escape` / `Delete`), `hyprpwcenter` (mixer PipeWire da Waybar al posto di `pavucontrol`), `hyprshot` (`SUPER + Print` / `SUPER + SHIFT + Print` al posto di `grimblast-git`), `imv` (visualizzatore immagini Wayland nativo al posto di `feh`/`gthumb`) e scratchpad `Nota` unificato su `kitty` (`dotfiles/config/kitty/nota.conf` + `scripts/wayland/nota.sh`, rimuovendo `alacritty`).
 - **Pulizia residui**: rimozione di `xiccd` (demone ICC X11), `gammastep`, `hyprshade`, `neofetch-git`, `connman` e `dhcpcd`.
 

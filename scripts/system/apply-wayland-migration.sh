@@ -52,7 +52,7 @@ fi
 
 echo "=== 3. Abilitazione servizi utente systemd nativi Hyprland ==="
 systemctl --user daemon-reload
-systemctl --user enable --now hyprpaper.service hyprsunset.service hyprpolkitagent.service hypridle.service
+systemctl --user enable --now hyprpaper.service hyprsunset.service hyprpolkitagent.service
 
 echo "=== 4. Avvio demoni sessione corrente (hyprlauncher + cliphist) e reload ==="
 pkill -x polkit-kde-authentication-agent-1 2>/dev/null || true

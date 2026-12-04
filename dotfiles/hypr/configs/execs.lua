@@ -21,7 +21,8 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("systemctl --user import-environment")
 
     -- Demoni nativi Hyprland gestiti via systemd --user:
-    --   hyprpolkitagent.service, hyprpaper.service, hypridle.service, hyprsunset.service
+    --   hyprpolkitagent.service, hyprpaper.service, hyprsunset.service
+    --   (hypridle.service disabilitato: blocco schermo solo manuale via SUPER + CTRL + L)
 
     -- Launcher nativo in modalità daemon (istantaneo via IPC)
     hl.exec_cmd("hyprlauncher -d")
