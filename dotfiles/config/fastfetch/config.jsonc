@@ -4,10 +4,10 @@
     "type": "kitty-icat",
     "source": "~/Immagini/Specchietto.png",
     "width": 24,
-    "height": 10,
+    "height": 8,
     "preserveAspectRatio": true,
     "padding": {
-      "top": 0,
+      "top": 1,
       "left": 2,
       "right": 4
     }

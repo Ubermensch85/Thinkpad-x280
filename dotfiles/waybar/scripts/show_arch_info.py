@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-import os, subprocess, sys, tty, termios, shutil, re, time
+import os, subprocess, sys, tty, termios, shutil, re, time, signal, select
 
 # ─── PALETTE NORD MINIMAL ─────────────────────────────────────────────────────
 
@@ -17,17 +17,28 @@ SHOW_CURSOR = "\033[?25h"
 MAIN_SIZE = (660, 360)
 HELP_SIZE = (1020, 770)
 
+RESIZED = False
+
+def _on_winch(signum, frame):
+    global RESIZED
+    RESIZED = True
+
 # ─── UTILITY ──────────────────────────────────────────────────────────────────
 
-def getch():
+def getch(allow_resize=False):
+    global RESIZED
     fd = sys.stdin.fileno()
     old = termios.tcgetattr(fd)
     try:
         tty.setraw(fd)
-        ch = sys.stdin.read(1)
+        while True:
+            if allow_resize and RESIZED:
+                return None
+            r, _, _ = select.select([fd], [], [], 0.1)
+            if r:
+                return sys.stdin.read(1)
     finally:
         termios.tcsetattr(fd, termios.TCSADRAIN, old)
-    return ch
 
 def term_size():
     sz = shutil.get_terminal_size((68, 15))
@@ -167,22 +178,24 @@ def show_help():
 # ─── MAIN LOOP ────────────────────────────────────────────────────────────────
 
 def main_loop():
+    global RESIZED
+    signal.signal(signal.SIGWINCH, _on_winch)
     sys.stdout.write(HIDE_CURSOR)
     sys.stdout.flush()
     try:
-        time.sleep(0.05)
+        time.sleep(0.08)
         while True:
+            RESIZED = False
             w, h = term_size()
 
-            content_w = 56
+            content_w = 54
             content_h = 12
 
             pad_left = max(2, (w - content_w) // 2)
             pad_top  = max(1, (h - content_h) // 2)
 
-            os.system('clear')
-            if pad_top > 0:
-                print("\n" * (pad_top - 1))
+            sys.stdout.write(f"\033[2J\033[{pad_top + 1};1H")
+            sys.stdout.flush()
 
             subprocess.run(["fastfetch", "--logo-padding-left", str(pad_left)])
 
@@ -191,9 +204,13 @@ def main_loop():
             print()
             print(f"{' ' * msg_pad}{footer}", end="", flush=True)
 
-            ch = getch().lower()
+            ch = getch(allow_resize=True)
+            if ch is None:
+                continue
+            ch = ch.lower()
             if ch in ('q', '\x1b', '\x03'):
-                os.system('clear')
+                sys.stdout.write("\033[2J\033[H")
+                sys.stdout.flush()
                 break
             elif ch == 'h':
                 show_help()
@@ -207,6 +224,7 @@ if __name__ == "__main__":
             'kitty',
             '--class', 'floating_term',
             '--title', 'Arch Info',
+            '-o', 'placement_strategy=center',
             'python3', __file__,
         ])
     else:
