@@ -15,7 +15,7 @@ Repository di backup, configurazione e documentazione tecnica per **Lenovo Think
 | **Audio** | Realtek ALC257 (`snd-hda-intel` ottimizzato con codec Lenovo) |
 | **Rete / Wi-Fi** | Intel Dual Band Wireless-AC 8265 (`iwlwifi` / `iwlmvm`) |
 | **Input** | Tastiera ThinkPad retroilluminata, TrackPoint, ClickPad multitouch |
-| **Kernel** | `linux-xanmod-edge` / Linux standard con bootloader `systemd-boot` |
+| **Kernel** | `linux-xanmod` (`x64v3`) / Linux standard con bootloader `systemd-boot` |
 
 ---
 
@@ -88,10 +88,11 @@ I portatili ThinkPad con codec Realtek ALC257 soffrono tipicamente di volume per
 - **`99-webcam.rules`**: Imposta automaticamente frequenza anti-sfarfallio a 50Hz (`power_line_frequency=1`) e nitidezza della webcam interna Chicony.
 - **`50-usb-powersave.rules`**: Gestisce il risparmio energetico del lettore schede Realtek USB integrato.
 
-### 5. Bootloader Systemd-Boot (`etc/system/boot/`)
-Configurazione a caricamento istantaneo con parametri kernel studiati per la massima reattività:
-- Parametri: `quiet loglevel=3 i915.enable_psr=0 i915.enable_dpcd_backlight=3 i915.enable_fbc=1 8250.nr_uarts=0 tpm_tis.force=0 rootflags=noatime,commit=30 audit=0 nowatchdog`
-- Riduce scritture su NVMe (`noatime,commit=30`), elimina porte seriali legacy non presenti (`8250.nr_uarts=0`), disattiva il watchdog kernel per risparmiare cicli CPU e batteria.
+### 5. Bootloader Systemd-Boot & Avvio sotto i 10s (`etc/system/boot/`, `etc/system/fstab`)
+Configurazione a caricamento rapido (**boot completo sotto i 10 secondi**, `systemd-analyze`: `4.243s` firmware + `357ms` loader + `560ms` kernel + `1.834s` initrd + `2.969s` userspace = **`9.965s`**, `graphical.target` in `2.368s`):
+- **Parametri kernel (`xanmod-v3.conf`)**: `quiet loglevel=3 systemd.show_status=auto rd.udev.log_level=3 i915.enable_psr=0 i915.enable_dpcd_backlight=3 i915.enable_guc=2 8250.nr_uarts=0 tpm_tis.force=0 tpm_tis.interrupts=0 rootflags=noatime,commit=30 audit=0 nowatchdog`
+- Riduce scritture su NVMe (`noatime,commit=30`), elimina porte seriali legacy non presenti (`8250.nr_uarts=0`), disattiva interrupt TPM e watchdog kernel per ridurre tempi di boot, cicli CPU e consumi.
+- **Mount & Servizi**: `/boot` montato on-demand (`noauto,x-systemd.automount` in `etc/system/fstab`) e servizi di sistema ridotti all'essenziale (rimosso `proton-vpn-cli` / disabilitato `proton.VPN.service`, `tailscaled` avviato on-demand).
 
 ### 6. Dirette Streaming PIP (`scripts/streaming/`, `dotfiles/hypr/configs/`)
 Gli alias/funzioni `skytg24`, `telemia` e `bugalalla` in `.zshrc` avviano le rispettive dirette (`mpv` / `streamlink`) in modalità Picture-in-Picture flottante in alto a destra (`560×315` in `950, 48`):

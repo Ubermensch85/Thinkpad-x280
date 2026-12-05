@@ -185,7 +185,6 @@ plocate
 pocl
 powerline-fonts
 powertop
-proton-vpn-cli
 python-docx
 python-fissix
 python-pillow

@@ -2,9 +2,9 @@
 UUID=84bc92dc-9bee-40a3-a66e-22f82b029a04 / ext4 rw,noatime,commit=30 0 1
 
 # /dev/nvme0n1p1 (boot)
-UUID=90D3-F219 /boot vfat rw,noatime,fmask=0022,dmask=0022,codepage=437,iocharset=iso8859-1,shortname=mixed,errors=remount-ro 0 0
+UUID=90D3-F219 /boot vfat rw,noatime,fmask=0022,dmask=0022,codepage=437,iocharset=iso8859-1,shortname=mixed,errors=remount-ro,noauto,x-systemd.automount 0 0
 
 # Temp directories
 tmpfs /tmp tmpfs rw,noatime,nodev,nosuid,size=1G,mode=1777 0 0
 tmpfs /var/tmp tmpfs rw,noatime,nodev,nosuid,size=500M,mode=1777 0 0
-
+tmpfs /home/ubermensch/.cache/firefox tmpfs rw,noatime,nodev,nosuid,uid=1000,gid=1000,size=512M,mode=700 0 0

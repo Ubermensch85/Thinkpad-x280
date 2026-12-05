@@ -212,7 +212,6 @@ potato
 powerline-fonts
 powerstat-git
 powertop
-proton-vpn-cli
 python-docx
 python-fissix
 python-pillow
