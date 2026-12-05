@@ -265,7 +265,7 @@ hl.window_rule({
 })
 
 -- ════════════════════════════════════════════════════════════════════════════
--- LAYER RULES (Frosted Glass / Blur su Waybar, Hyprlauncher e Mako)
+-- LAYER RULES (Frosted Glass / Blur su Waybar, Rofi e Mako)
 -- ════════════════════════════════════════════════════════════════════════════
 
 hl.layer_rule({
@@ -276,10 +276,10 @@ hl.layer_rule({
 })
 
 hl.layer_rule({
-    name         = "hyprlauncher-blur",
-    match        = { namespace = "^hyprlauncher$" },
+    name         = "rofi-blur",
+    match        = { namespace = "^rofi$" },
     blur         = true,
-    ignore_alpha = 0.1,
+    ignore_alpha = 0.2,
     dim_around   = true,
     animation    = "popin 85%",
 })

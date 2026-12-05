@@ -86,7 +86,6 @@ hypridle
 hyprland
 hyprland-qt-support
 hyprlang
-hyprlauncher
 hyprlock
 hyprpaper
 hyprpolkitagent
@@ -204,6 +203,7 @@ reaver
 resvg
 ripgrep
 rng-tools
+rofi
 rust-src
 scx-scheds
 seahorse

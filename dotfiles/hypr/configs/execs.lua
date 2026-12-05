@@ -24,9 +24,6 @@ hl.on("hyprland.start", function()
     --   hyprpolkitagent.service, hyprpaper.service, hyprsunset.service
     --   (hypridle.service disabilitato: blocco schermo solo manuale via SUPER + CTRL + L)
 
-    -- Launcher nativo in modalità daemon (istantaneo via IPC)
-    hl.exec_cmd("hyprlauncher -d")
-
     -- Notifiche e cronologia appunti Wayland (cliphist)
     hl.exec_cmd("mako")
     hl.exec_cmd("wl-paste --type text --watch cliphist store")

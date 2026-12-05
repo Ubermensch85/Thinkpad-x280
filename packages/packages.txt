@@ -100,7 +100,6 @@ hypridle
 hyprland
 hyprland-qt-support
 hyprlang
-hyprlauncher
 hyprlock
 hyprpaper
 hyprpolkitagent
@@ -234,6 +233,7 @@ reflector-mirrorlist-update
 resvg
 ripgrep
 rng-tools
+rofi
 rust-src
 rxfetch
 scx-scheds

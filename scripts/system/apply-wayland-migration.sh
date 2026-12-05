@@ -7,7 +7,7 @@ REPO_DIR="/home/ubermensch/Progetti/Thinkpad-x280"
 
 NATIVE_INSTALL=(
     hyprpolkitagent
-    hyprlauncher
+    rofi
     hypridle
     hyprlock
     hyprshutdown
@@ -20,7 +20,7 @@ NATIVE_INSTALL=(
 LEGACY_REMOVE=(
     polkit-kde-agent
     wofi
-    rofi
+    hyprlauncher
     pavucontrol
     grimblast-git
     feh
@@ -54,10 +54,9 @@ echo "=== 3. Abilitazione servizi utente systemd nativi Hyprland ==="
 systemctl --user daemon-reload
 systemctl --user enable --now hyprpaper.service hyprsunset.service hyprpolkitagent.service
 
-echo "=== 4. Avvio demoni sessione corrente (hyprlauncher + cliphist) e reload ==="
+echo "=== 4. Avvio demoni sessione corrente (cliphist) e reload ==="
 pkill -x polkit-kde-authentication-agent-1 2>/dev/null || true
 pkill -x hyprlauncher 2>/dev/null || true
-nohup hyprlauncher -d >/dev/null 2>&1 &
 nohup wl-paste --type text --watch cliphist store >/dev/null 2>&1 &
 nohup wl-paste --type image --watch cliphist store >/dev/null 2>&1 &
 hyprctl reload >/dev/null 2>&1 || true

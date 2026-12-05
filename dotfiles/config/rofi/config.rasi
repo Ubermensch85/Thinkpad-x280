@@ -1,0 +1,6 @@
+/* ~/.config/rofi/config.rasi
+ * Configurazione Rofi (Wayland nativo 2.1.2) — ThinkPad X280
+ * Tema ispirato a snes19xx/surface-dots, armonizzato con Nord + Electric Blue
+ */
+
+@theme "~/.config/rofi/nord-card.rasi"

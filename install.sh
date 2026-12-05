@@ -38,6 +38,13 @@ install_user_dotfiles() {
         echo "  [+] MPV configurato in ~/.config/mpv"
     fi
 
+    # Rofi (Wayland nativo, tema Nord card)
+    if [ -d "$REPO_DIR/dotfiles/config/rofi" ]; then
+        mkdir -p "$HOME/.config/rofi"
+        cp -rn "$REPO_DIR/dotfiles/config/rofi/"* "$HOME/.config/rofi/"
+        echo "  [+] Rofi configurato in ~/.config/rofi"
+    fi
+
     # Associazioni MIME (imv, Firefox Dev Edition, Nemo, Atril)
     if [ -f "$REPO_DIR/dotfiles/config/mimeapps.list" ]; then
         cp -u "$REPO_DIR/dotfiles/config/mimeapps.list" "$HOME/.config/mimeapps.list"
