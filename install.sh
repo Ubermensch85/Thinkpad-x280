@@ -58,6 +58,13 @@ install_user_dotfiles() {
         echo "  [+] PipeWire EQ configurato in ~/.config/pipewire"
     fi
 
+    # Systemd user overrides (es. hyprsunset -i)
+    if [ -d "$REPO_DIR/dotfiles/config/systemd/user" ]; then
+        mkdir -p "$HOME/.config/systemd/user"
+        cp -ru "$REPO_DIR/dotfiles/config/systemd/user/"* "$HOME/.config/systemd/user/"
+        echo "  [+] Systemd user overrides configurati in ~/.config/systemd/user"
+    fi
+
     # Firefox Developer Edition (user.js anti-clipping & hwaccel)
     if [ -f "$REPO_DIR/dotfiles/firefox/user.js" ]; then
         for profile in "$HOME/.mozilla/firefox/"*.dev-edition-default; do
