@@ -74,6 +74,13 @@ install_user_dotfiles() {
         echo "  [+] .zshrc installato in ~/"
     fi
 
+    # Zsh custom completions
+    if [ -d "$REPO_DIR/dotfiles/zsh/site-functions" ]; then
+        mkdir -p "$HOME/.local/share/zsh/site-functions"
+        cp -u "$REPO_DIR/dotfiles/zsh/site-functions/"* "$HOME/.local/share/zsh/site-functions/"
+        echo "  [+] Zsh site-functions installate in ~/.local/share/zsh/site-functions"
+    fi
+
     # Profili colore ICC
     if [ -d "$REPO_DIR/assets/icc" ]; then
         mkdir -p "$HOME/.local/share/icc"

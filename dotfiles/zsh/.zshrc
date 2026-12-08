@@ -102,6 +102,7 @@ bindkey '^R' history-incremental-search-backward
 # ======================
 # 3) Completamento potenziato
 # ======================
+fpath=("$HOME/.local/share/zsh/site-functions" $fpath)
 autoload -Uz compinit bashcompinit
 ZSH_COMPDUMP=${ZSH_COMPDUMP:-$HOME/.zcompdump}
 
