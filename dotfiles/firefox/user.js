@@ -145,5 +145,5 @@ user_pref("browser.display.background_color", "#ffffff");
 user_pref("browser.display.foreground_color", "#000000");
 user_pref("browser.anchor_color", "#0000ee");
 user_pref("browser.visited_color", "#551a8b");
-// Non forzare la Dark Mode CSS sui siti privi di supporto nativo (2 = segui il sistema)
-user_pref("layout.css.prefers-color-scheme.content-override", 2);
+// Forza la Light Mode CSS sui siti web (1 = Chiaro) lasciando scura l'interfaccia di Firefox
+user_pref("layout.css.prefers-color-scheme.content-override", 1);
