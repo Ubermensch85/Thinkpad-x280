@@ -51,6 +51,13 @@ install_user_dotfiles() {
         echo "  [+] mimeapps.list aggiornato in ~/.config/mimeapps.list"
     fi
 
+    # GTK 3.0 (tema Nemo e segnalibri Samba ProDesk / Vorke)
+    if [ -d "$REPO_DIR/dotfiles/config/gtk-3.0" ]; then
+        mkdir -p "$HOME/.config/gtk-3.0"
+        cp -ru "$REPO_DIR/dotfiles/config/gtk-3.0/"* "$HOME/.config/gtk-3.0/"
+        echo "  [+] GTK-3.0 (Nemo + bookmarks Samba) configurato in ~/.config/gtk-3.0"
+    fi
+
     # PipeWire (Smart Filter EQ ThinkPad X280)
     if [ -d "$REPO_DIR/dotfiles/config/pipewire" ]; then
         mkdir -p "$HOME/.config/pipewire"

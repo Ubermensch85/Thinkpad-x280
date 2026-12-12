@@ -107,6 +107,11 @@ Per ridurre i consumi di RAM/batteria sull'X280 ed eliminare dipendenze X11/XWay
 - **Sessione, Audio, Screenshot e Media**: `hyprshutdown` (chiusura pulita dei client Wayland su `SUPER + E` / `Escape` / `Delete`), `hyprpwcenter` (mixer PipeWire da Waybar al posto di `pavucontrol`), `hyprshot` (`SUPER + Print` / `SUPER + SHIFT + Print` al posto di `grimblast-git`), `imv` (visualizzatore immagini Wayland nativo al posto di `feh`/`gthumb`) e scratchpad `Nota` unificato su `kitty` (`dotfiles/config/kitty/nota.conf` + `scripts/wayland/nota.sh`, rimuovendo `alacritty`).
 - **Pulizia residui**: rimozione di `xiccd` (demone ICC X11), `gammastep`, `hyprshade`, `neofetch-git`, `connman` e `dhcpcd`.
 
+### 8. Accesso Samba On-Click su Nemo (`dotfiles/config/gtk-3.0/bookmarks`, `scripts/system/setup-nemo-samba.sh`)
+Per accedere rapidamente con un clic dalla barra laterale di **Nemo** ai server domestici (senza montaggio all'avvio in `fstab` e senza richieste ripetute di credenziali):
+- **Segnalibri GTK-3.0 (`dotfiles/config/gtk-3.0/bookmarks`)**: include `PRODESK600` (`smb://192.168.1.118/home-prodesk/`) e `VORKE` (`smb://192.168.0.8/`).
+- **Credenziali su GNOME Keyring (`scripts/system/setup-nemo-samba.sh`)**: utilizza `gvfs-smb` + `libsecret` (schema `org.gnome.keyring.NetworkPassword`) e imposta `org.gnome.system.smb workgroup = WORKGROUP`, compatibile con SMB2/SMB3 cifrato e firmato (`smb encrypt = required`, `server signing = mandatory`). Nessuna password è salvata nel repository: dopo un ripristino basta eseguire `setup-nemo-samba.sh`.
+
 ---
 
 ## 🚀 Guida al Ripristino / Installazione
