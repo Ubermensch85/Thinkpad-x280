@@ -58,6 +58,13 @@ install_user_dotfiles() {
         echo "  [+] GTK-3.0 (Nemo + bookmarks Samba) configurato in ~/.config/gtk-3.0"
     fi
 
+    # Client Samba utente (SMB2/3, cifratura SMB3, TCP_NODELAY per GVFS-SMB)
+    if [ -f "$REPO_DIR/dotfiles/smb/smb.conf" ]; then
+        mkdir -p "$HOME/.smb"
+        cp -u "$REPO_DIR/dotfiles/smb/smb.conf" "$HOME/.smb/smb.conf"
+        echo "  [+] Client Samba configurato in ~/.smb/smb.conf"
+    fi
+
     # PipeWire (Smart Filter EQ ThinkPad X280)
     if [ -d "$REPO_DIR/dotfiles/config/pipewire" ]; then
         mkdir -p "$HOME/.config/pipewire"

@@ -110,6 +110,7 @@ Per ridurre i consumi di RAM/batteria sull'X280 ed eliminare dipendenze X11/XWay
 ### 8. Accesso Samba On-Click su Nemo (`dotfiles/config/gtk-3.0/bookmarks`, `scripts/system/setup-nemo-samba.sh`)
 Per accedere rapidamente con un clic dalla barra laterale di **Nemo** ai server domestici (senza montaggio all'avvio in `fstab` e senza richieste ripetute di credenziali):
 - **Segnalibri GTK-3.0 (`dotfiles/config/gtk-3.0/bookmarks`)**: include `PRODESK600` (`smb://192.168.1.118/home-prodesk/`) e `VORKE` (`smb://192.168.0.8/`).
+- **Tuning client Samba (`dotfiles/smb/smb.conf` → `~/.smb/smb.conf`)**: forza `SMB2/SMB3`, cifratura `client smb encrypt = desired` e `TCP_NODELAY IPTOS_LOWDELAY` (~29–31 MiB/s su GVFS-SMB senza mai bloccare la GUI di Nemo quando ci si trova fuori dalla rete dei server).
 - **Credenziali su GNOME Keyring (`scripts/system/setup-nemo-samba.sh`)**: utilizza `gvfs-smb` + `libsecret` (schema `org.gnome.keyring.NetworkPassword`) e imposta `org.gnome.system.smb workgroup = WORKGROUP`, compatibile con SMB2/SMB3 cifrato e firmato (`smb encrypt = required`, `server signing = mandatory`). Nessuna password è salvata nel repository: dopo un ripristino basta eseguire `setup-nemo-samba.sh`.
 
 ---
