@@ -302,7 +302,3 @@ extract() {
 mkcd() {
   mkdir -p "$1" && cd "$1"
 }
-
-# Jellyfin on-demand (servizio lasciato fermo e disabilitato di default)
-alias jelly-on='sudo systemctl start jellyfin && echo "✔ Jellyfin attivo (http://localhost:8096)"'
-alias jelly-off='sudo systemctl stop jellyfin && echo "✔ Jellyfin fermo"'

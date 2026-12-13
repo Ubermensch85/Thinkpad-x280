@@ -117,7 +117,6 @@ Per accedere rapidamente con un clic dalla barra laterale di **Nemo** ai server 
 Configurazione di **Jellyfin** adattata all'hardware Kaby Lake del ThinkPad X280 (Intel Core i5-7200U / HD Graphics 620), mantenendo `jellyfin.service` fermo e disabilitato di default:
 - **Transcoding VA-API (`etc/jellyfin/encoding.xml` → `/etc/jellyfin/encoding.xml`)**: throttling abilitato (`EnableThrottling=true`, `ThrottleDelaySeconds=180`), decodifica hardware completa su `/dev/dri/renderD128` (`h264`, `hevc`, `mpeg2video`, `vc1`, `vp8`, `vp9` inclusi 10-bit HEVC e VP9), encoding hardware H.264 attivo e utente `jellyfin` nei gruppi `render` e `video`.
 - **Rete locale (`etc/jellyfin/network.xml` → `/etc/jellyfin/network.xml`)**: subnet locali configurate per entrambe le LAN (`192.168.1.0/24`, `192.168.0.0/24`) e Tailscale (`100.64.0.0/10`).
-- **Gestione rapida (`dotfiles/zsh/.zshrc`)**: alias `jelly-on` / `jelly-off` per avviare o fermare il servizio on-demand.
 
 ---
 
