@@ -113,6 +113,12 @@ Per accedere rapidamente con un clic dalla barra laterale di **Nemo** ai server 
 - **Tuning client Samba (`dotfiles/smb/smb.conf` → `~/.smb/smb.conf`)**: forza `SMB2/SMB3`, cifratura `client smb encrypt = desired` e `TCP_NODELAY IPTOS_LOWDELAY` (~29–31 MiB/s su GVFS-SMB senza mai bloccare la GUI di Nemo quando ci si trova fuori dalla rete dei server).
 - **Credenziali su GNOME Keyring (`scripts/system/setup-nemo-samba.sh`)**: utilizza `gvfs-smb` + `libsecret` (schema `org.gnome.keyring.NetworkPassword`) e imposta `org.gnome.system.smb workgroup = WORKGROUP`, compatibile con SMB2/SMB3 cifrato e firmato (`smb encrypt = required`, `server signing = mandatory`). Nessuna password è salvata nel repository: dopo un ripristino basta eseguire `setup-nemo-samba.sh`.
 
+### 9. Jellyfin On-Demand con VA-API Intel (`etc/jellyfin/`)
+Configurazione di **Jellyfin** adattata all'hardware Kaby Lake del ThinkPad X280 (Intel Core i5-7200U / HD Graphics 620), mantenendo `jellyfin.service` fermo e disabilitato di default:
+- **Transcoding VA-API (`etc/jellyfin/encoding.xml` → `/etc/jellyfin/encoding.xml`)**: throttling abilitato (`EnableThrottling=true`, `ThrottleDelaySeconds=180`), decodifica hardware completa su `/dev/dri/renderD128` (`h264`, `hevc`, `mpeg2video`, `vc1`, `vp8`, `vp9` inclusi 10-bit HEVC e VP9), encoding hardware H.264 attivo e utente `jellyfin` nei gruppi `render` e `video`.
+- **Rete locale (`etc/jellyfin/network.xml` → `/etc/jellyfin/network.xml`)**: subnet locali configurate per entrambe le LAN (`192.168.1.0/24`, `192.168.0.0/24`) e Tailscale (`100.64.0.0/10`).
+- **Gestione rapida (`dotfiles/zsh/.zshrc`)**: alias `jelly-on` / `jelly-off` per avviare o fermare il servizio on-demand.
+
 ---
 
 ## 🚀 Guida al Ripristino / Installazione
@@ -128,6 +134,7 @@ Per accedere rapidamente con un clic dalla barra laterale di **Nemo** ai server 
 | `etc/system/pacman.conf` | `/etc/pacman.conf` |
 | `etc/system/boot/loader.conf` | `/boot/loader/loader.conf` |
 | `etc/system/boot/*.conf` | `/boot/loader/entries/` |
+| `etc/jellyfin/*.xml` | `/etc/jellyfin/` |
 
 > [!IMPORTANT]
 > Dopo aver aggiornato i file in `/etc/modprobe.d/` e `/etc/mkinitcpio.conf`, rigenerare l'immagine initramfs con:

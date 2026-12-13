@@ -134,6 +134,8 @@ case "$choice" in
         echo "  sudo cp -r $REPO_DIR/etc/udev/rules.d/* /etc/udev/rules.d/"
         echo "  sudo cp -r $REPO_DIR/etc/tlp.d/* /etc/tlp.d/"
         echo "  sudo cp -r $REPO_DIR/etc/NetworkManager/* /etc/NetworkManager/"
+        echo "  sudo install -o jellyfin -g jellyfin -m 644 $REPO_DIR/etc/jellyfin/*.xml /etc/jellyfin/"
+        echo "  sudo usermod -aG render,video jellyfin"
         echo "  sudo mkinitcpio -P"
         echo "  sudo udevadm control --reload-rules && sudo udevadm trigger"
         ;;
