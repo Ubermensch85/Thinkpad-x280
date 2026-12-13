@@ -118,6 +118,12 @@ Configurazione di **Jellyfin** adattata all'hardware Kaby Lake del ThinkPad X280
 - **Transcoding VA-API (`etc/jellyfin/encoding.xml` → `/etc/jellyfin/encoding.xml`)**: throttling abilitato (`EnableThrottling=true`, `ThrottleDelaySeconds=180`), decodifica hardware completa su `/dev/dri/renderD128` (`h264`, `hevc`, `mpeg2video`, `vc1`, `vp8`, `vp9` inclusi 10-bit HEVC e VP9), encoding hardware H.264 attivo e utente `jellyfin` nei gruppi `render` e `video`.
 - **Rete locale (`etc/jellyfin/network.xml` → `/etc/jellyfin/network.xml`)**: subnet locali configurate per entrambe le LAN (`192.168.1.0/24`, `192.168.0.0/24`) e Tailscale (`100.64.0.0/10`).
 
+### 10. Ottimizzazioni BIOS/UEFI via ThinkLMI (`etc/system/bios-thinklmi.txt`, `scripts/system/apply-bios-optimizations.sh`)
+Dump della configurazione BIOS `N20ET74W (1.59)` e script di ripristino tramite interfaccia kernel `think_lmi` (`/sys/class/firmware-attributes/thinklmi/attributes/`):
+- **Riduzione tempi di POST e superficie d'attacco**: `AMTControl=Disable`, `PreBootForThunderboltDevice=Disable`, `NfcAccess=Disable`, `SmartCardSlotAccess=Disable`, `SecureRollBackPrevention=Enable`.
+- **Consumi, RAM e latenza I/O**: `AlwaysOnUSB=Disable` (evita scarica in S3/spento), `TotalGraphicsMemory=256MB` (riduce RAM pre-allocata su 8 GB totali senza swap; `i915` alloca dinamicamente), `VTdFeature=Disable` (elimina overhead IOMMU/DMA mantenendo `VirtualizationTechnology=Enable`).
+- **Ripristino rapido**: `BootDeviceListF12Option=Enable` per accedere al menu di boot USB in emergenza.
+
 ---
 
 ## 🚀 Guida al Ripristino / Installazione
