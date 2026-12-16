@@ -33,11 +33,11 @@ case "$1" in
         current=$(cat "$STATE_FILE" 2>/dev/null || echo "day")
         if [[ $current == "day" ]]; then
             apply_settings "night"
-            notify-send "Filtro Luce Blu" "ATTIVO (4000K Notte — hyprsunset) 🌙" \
+            notify-send "Filtro Luce Blu" "Attivo 🌙" \
                 -h string:x-canonical-private-synchronous:display_mode
         else
             apply_settings "day"
-            notify-send "Filtro Luce Blu" "DISATTIVO (Profilo ICC Giorno) ☀️" \
+            notify-send "Filtro Luce Blu" "Disattivo ☀️" \
                 -h string:x-canonical-private-synchronous:display_mode
         fi
 
