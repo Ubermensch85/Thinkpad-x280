@@ -1,35 +1,24 @@
+-- =============================================================================
 -- ~/.config/hypr/hyprland.lua
--- Hyprland 0.57.2 (Lua Configuration)
--- Architettura modulare ottimizzata per ThinkPad X280 (Intel Kaby Lake HD Graphics 620)
+-- Hyprland 0.57.2 — Configurazione Modulare Lua
+-- Hardware: ThinkPad X280 (Intel Kaby Lake HD Graphics 620)
+-- Documentazione ufficiale: https://wiki.hypr.land/configuring/
+-- =============================================================================
+--
+-- Architettura dei moduli (ordine coerente con il ciclo di vita ufficiale):
+--   1. configs.execs       — Variabili d'ambiente Wayland e autostart sessione
+--   2. configs.monitors    — Display, profilo ICC, scaling e helper clamshell
+--   3. configs.core        — Motore compositor, rendering, cursor, misc, layout
+--   4. configs.appearance  — Tema visivo, bordi, blur, ombre, curve e animazioni
+--   5. configs.input       — Tastiera IT, touchpad, gesture 3 dita e TrackPoint
+--   6. configs.binds       — Keybindings, dispatchers nativi e clamshell mode
+--   7. configs.rules       — Window rules e layer rules (con nomi espliciti)
+-- =============================================================================
 
--- ── Moduli di Configurazione ──────────────────────────────────────────────────
-require("configs.monitors")    -- Risoluzioni, scaling e posizionamento display
-require("configs.input")       -- Tastiera italiana, TrackPoint e Touchpad ThinkPad
-require("configs.appearance")  -- Tema Nord, bordi aurora boreale, blur, ombre e animazioni
-require("configs.rules")       -- Window rules, dialoghi modali e finestre fluttuanti
-require("configs.binds")       -- Scorciatoie applicative, multimediali e workspace
-require("configs.execs")       -- Variabili d'ambiente Wayland e demoni in autostart
-
--- ── Configurazione Globale del Compositor ─────────────────────────────────────
-hl.config({
-    ecosystem = {
-        no_donation_nag = true,
-        no_update_news  = true,
-    },
-    render = {
-        -- direct_scanout = 0 previene lo sfarfallio (flicker/KMS plane switch) su Intel HD 620 durante il cambio workspace
-        direct_scanout = 0,
-    },
-    dwindle = {
-        preserve_split = true,
-        force_split    = 2,
-        smart_split    = false,
-    },
-    master = {
-        new_status = "slave",
-        mfact      = 0.55,
-    },
-    xwayland = {
-        force_zero_scaling = true,
-    },
-})
+require("configs.execs")
+require("configs.monitors")
+require("configs.core")
+require("configs.appearance")
+require("configs.input")
+require("configs.binds")
+require("configs.rules")
