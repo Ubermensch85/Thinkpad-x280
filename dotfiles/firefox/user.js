@@ -20,6 +20,8 @@ user_pref("gfx.webrender.all", true);
 // (Se su Intel iHD dovessi mai notare colori video alterati, reimposta a false)
 user_pref("gfx.webrender.compositor", true);
 user_pref("gfx.webrender.compositor.force-enabled", false);
+// Layer Compositor sperimentale disabilitato: su Intel HD 620 + scale 1.25 teneva la GPU a ~950 MHz
+user_pref("gfx.webrender.layer-compositor", false);
 user_pref("gfx.webrender.precache-shaders", true);
 user_pref("gfx.webrender.program-binary-disk", true);
 // Accelerazione Hardware per HTML5 2D Canvas
@@ -29,6 +31,10 @@ user_pref("gfx.canvas.accelerated", true);
 user_pref("widget.wayland.fractional-scale.enabled", true);
 user_pref("widget.wayland.fractional-scale", true);
 user_pref("widget.wayland.vsync.enabled", true);
+// Comunica a Hyprland le regioni opache della finestra evitando blur/compositing inutili
+user_pref("widget.wayland.opaque-region.enabled", true);
+// Picture-in-Picture nativo Wayland
+user_pref("widget.wayland.experimental.pip.enabled", true);
 // Integrazione dialoghi file e mime con xdg-desktop-portal-hyprland
 user_pref("widget.use-xdg-desktop-portal.file-picker", 1);
 user_pref("widget.use-xdg-desktop-portal.mime-handler", 1);
@@ -38,7 +44,8 @@ user_pref("widget.use-xdg-desktop-portal.settings", 1);
 user_pref("media.ffmpeg.vaapi.enabled", true);
 user_pref("media.hardware-video-decoding.enabled", true);
 user_pref("media.rdd-ffmpeg.enabled", true);
-// Accelerazione H.264 per chiamate WebRTC (Google Meet, Discord, Zoom)
+// Accelerazione H.264 (decoding + encoding VA-API EncSliceLP) per WebRTC (Meet, Discord, Zoom)
+user_pref("media.hardware-video-encoding.enabled", true);
 user_pref("media.webrtc.hw.h264.enabled", true);
 // CRUCIALE PER INTEL HD 620: Kaby Lake NON possiede decodifica hardware per AV1.
 // Disabilitare AV1 costringe YouTube e i siti di streaming a fornire flussi VP9 o H.264,
