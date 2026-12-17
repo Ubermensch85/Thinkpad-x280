@@ -1,43 +1,38 @@
-# ============================================
-# Cava - Nord-Arch Modern
-# Coerente con GTK4/Waybar/Kitty (#3281EA)
-# ============================================
+# ==============================================================================
+# ~/.config/cava/config
+# Cava 1.0.0 — Nord + Electric Blue (#00A8FF → #00D4FF)
+# ThinkPad X280 / PipeWire / Kitty
+# Documentazione ufficiale: /usr/share/doc/cava/README.md
+# ==============================================================================
 
 [general]
-# Numero di barre (pari per simmetria)
+# Numero di barre (0 = auto in base alla larghezza del terminale)
 bars = 0
 bar_width = 2
 bar_spacing = 1
-
-# Framerate
 framerate = 60
 
-# Smoothing
+# Sensibilità automatica
 autosens = 1
 sensitivity = 100
 overshoot = 0
 
-# Canali audio
-channels = stereo
-mono_option = average
-
-# Sorgente audio (Pipewire/PulseAudio)
-# source = auto
+[input]
+# Cattura nativa PipeWire (sorgente predefinita)
+method = pipewire
+source = auto
 
 [output]
 method = noncurses
-# Caratteri per le barre (dal più basso al più alto)
-characters = ▁▂▃▄▅▆▇█
-# Se usi un terminale che supporta unicode block
-bar_delimiter = 0
+channels = stereo
+mono_option = average
 
 [color]
-# Sfondo trasparente (usa il background del terminale)
+# Sfondo trasparente (eredita il background del terminale)
 background = 'default'
 
-# Gradiente: da Nord3 → blu elettrico #00A8FF → azzurro acceso #00D4FF
+# Gradiente verticale (Cava 1.0.0 conta automaticamente gradient_color_1..8)
 gradient = 1
-gradient_count = 6
 gradient_color_1 = '#4C566A'
 gradient_color_2 = '#5E81AC'
 gradient_color_3 = '#0066FF'
@@ -46,13 +41,13 @@ gradient_color_5 = '#00A8FF'
 gradient_color_6 = '#00D4FF'
 
 [smoothing]
-# Filtro monstercat per barre morbide
+# Filtro Monstercat per barre morbide e riduzione rumore
 monstercat = 1
 waves = 0
 noise_reduction = 77
 
 [eq]
-# Boost leggermente i bassi per estetica
+# Risposta piatta (default 1.0; aumentare banda 1–2 per enfatizzare i bassi)
 1 = 1.0
 2 = 1.0
 3 = 1.0

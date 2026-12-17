@@ -1,12 +1,18 @@
 #!/bin/bash
+# ~/.config/waybar/scripts/gammastep_status.sh
+# Stato filtro luce blu (hyprsunset / display-control) — zero-fork bash
 
-STATE_FILE=~/.cache/display_state
+STATE_FILE="$HOME/.cache/display_state"
+state="day"
 
-# Legge lo stato attuale (crea il file se non esiste)
-[ -f "$STATE_FILE" ] || echo "day" > "$STATE_FILE"
-
-if [[ $(cat "$STATE_FILE") == "night" ]]; then
-    echo '{"text": "󰖔", "tooltip": "Filtro luce blu attivo", "class": "attivo"}'
+if [[ -r "$STATE_FILE" ]]; then
+    read -r state < "$STATE_FILE"
 else
-    echo '{"text": "󰖨", "tooltip": "Filtro luce blu disattivato", "class": "nonattivo"}'
+    printf 'day\n' > "$STATE_FILE"
+fi
+
+if [[ "$state" == "night" ]]; then
+    printf '{"text": "󰖔", "tooltip": "Filtro luce blu attivo", "class": "attivo"}\n'
+else
+    printf '{"text": "󰖨", "tooltip": "Filtro luce blu disattivato", "class": "nonattivo"}\n'
 fi

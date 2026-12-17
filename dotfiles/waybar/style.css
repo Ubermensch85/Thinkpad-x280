@@ -1,15 +1,26 @@
 /* =========================================================================
-   Waybar Style - Nord-Arch Modern
+   ~/.config/waybar/style.css
+   Waybar v0.16.0 — Nord + Electric Blue Accent (GTK3 CSS)
    Ottimizzato per ThinkPad X280 / Hyprland 0.57.2
-   Palette Nord:
-     nord0  #2E3440 (polar night background)
-     nord3  #4C566A (inattivo/borders)
-     nord8  #88C0D0 (frost accent primario)
-     nord9  #81A1C1 (frost accent secondario)
-     nord13 #EBCB8B (aurora yellow - gammastep/warning)
-     nord14 #A3BE8C (aurora green - charging/success)
    ========================================================================= */
 
+/* ── Palette Centralizzata (GTK3 @define-color) ─────────────────────────── */
+@define-color bg-bar        rgba(46, 52, 64, 0.94);     /* Nord0 Polar Night */
+@define-color bg-popup      rgba(46, 52, 64, 0.96);     /* Nord0 Tooltip/Menu */
+@define-color fg-primary    #ECEFF4;                    /* Nord6 Snow Storm */
+@define-color fg-muted      rgba(236, 239, 244, 0.55);
+@define-color fg-disabled   rgba(236, 239, 244, 0.35);
+
+@define-color accent-blue   #00A8FF;                    /* Electric Blue */
+@define-color accent-frost  #88C0D0;                    /* Nord8 Frost */
+@define-color state-ok      #A3BE8C;                    /* Nord14 Aurora Green */
+@define-color state-warn    #EBCB8B;                    /* Nord13 Aurora Yellow */
+@define-color state-crit    #BF616A;                    /* Nord11 Aurora Red */
+
+@define-color border-bar    rgba(136, 192, 208, 0.25);
+@define-color border-popup  rgba(136, 192, 208, 0.30);
+
+/* ── Reset & Tipografia Globale ─────────────────────────────────────────── */
 * {
     all: unset;
     font-family: "Inter", "Hack Nerd Font", "Font Awesome 7 Free", "Font Awesome 6 Free", sans-serif;
@@ -17,57 +28,65 @@
     font-weight: 500;
 }
 
-/* ── Finestra Principale Waybar (Barra Superiore) ────────────────────────── */
+/* ── Finestra Principale & Contenitore Pillola ──────────────────────────── */
 window#waybar {
     background-color: transparent;
-    color: #ECEFF4;
+    color: @fg-primary;
 }
 
-/* Box contenitore stile pillola Nord */
 #waybar > box {
-    background-color: rgba(46, 52, 64, 0.94); /* Nord0 */
+    background-color: @bg-bar;
     border-radius: 25px;
     padding: 2px 8px;
-    border: 1px solid rgba(136, 192, 208, 0.25); /* Sottile bordo Nord8 */
-    margin: 2px 2px;
+    border: 1px solid @border-bar;
+    margin: 2px;
 }
 
-/* ── Moduli Base ─────────────────────────────────────────────────────────── */
+/* ── Moduli Base ────────────────────────────────────────────────────────── */
 #workspaces,
-#cpu,
-#memory,
-#clock,
-#pulseaudio,
-#battery,
-#custom-battery,
-#tray,
-#temperature,
-#disk,
-#backlight,
 #custom-arch,
 #custom-updates,
+#disk,
+#cpu,
+#memory,
 #custom-weather,
-#network,
+#temperature,
+#custom-gammastep,
+#backlight,
+#pulseaudio,
+#custom-battery,
 #custom-network,
-#custom-gammastep {
-    color: #ECEFF4;
+#tray,
+#clock {
+    color: @fg-primary;
     padding: 0 10px;
     margin: 0 2px;
+    transition: color 0.2s ease;
 }
 
-#custom-network.vpn {
-    color: #00A8FF;
-}
-
-/* Accent color blu elettrico / azzurro acceso per brand e clock */
+/* Accento blu elettrico su brand, aggiornamenti e orologio */
 #custom-arch,
-#clock,
-#custom-updates {
-    color: #00A8FF;
+#custom-updates,
+#clock {
+    color: @accent-blue;
     font-weight: 700;
 }
 
-/* ── Workspaces ──────────────────────────────────────────────────────────── */
+/* Effetto hover sui moduli interattivi/informativi */
+#disk:hover,
+#cpu:hover,
+#memory:hover,
+#custom-weather:hover,
+#temperature:hover,
+#custom-gammastep:hover,
+#backlight:hover,
+#pulseaudio:hover,
+#custom-battery:hover,
+#custom-network:hover {
+    color: @accent-frost;
+}
+
+/* ── Workspaces Hyprland ────────────────────────────────────────────────── */
 #workspaces {
     margin-left: 4px;
 }
@@ -75,62 +94,75 @@ window#waybar {
 #workspaces button {
     font-family: "Inter", sans-serif;
     padding: 2px 6px;
-    color: rgba(236, 239, 244, 0.55);
+    color: @fg-muted;
     border-radius: 8px;
     margin: 0 2px;
-    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
     min-width: 24px;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 #workspaces button:hover {
     background-color: rgba(255, 255, 255, 0.10);
-    color: #ECEFF4;
+    color: @fg-primary;
 }
 
 #workspaces button.active {
-    color: #00A8FF;
+    color: @accent-blue;
     background-color: rgba(0, 168, 255, 0.18);
     font-weight: 700;
 }
 
 #workspaces button.urgent {
     background-color: rgba(191, 97, 106, 0.30);
-    color: #BF616A;
+    color: @state-crit;
 }
 
-/* ── Hover Effects Moduli di Sistema ─────────────────────────────────────── */
-#cpu:hover,
-#memory:hover,
-#pulseaudio:hover,
-#battery:hover,
-#custom-battery:hover,
-#network:hover,
-#custom-network:hover,
-#temperature:hover,
-#disk:hover,
-#backlight:hover,
-#custom-weather:hover,
-#custom-gammastep:hover {
-    color: #88C0D0;
-    transition: color 0.2s ease;
+/* ── Stati Specifici dei Moduli ─────────────────────────────────────────── */
+#temperature.critical {
+    color: @state-crit;
+    font-weight: 700;
 }
 
-/* ── Tooltips (GTK4 Popover Nord) ────────────────────────────────────────── */
-tooltip {
-    background-color: rgba(46, 52, 64, 0.96);
-    border-radius: 12px;
-    border: 1px solid rgba(136, 192, 208, 0.3);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-    padding: 10px;
+#pulseaudio.muted {
+    color: @fg-muted;
 }
 
-tooltip label {
-    color: #ECEFF4;
-    font-size: 13px;
-    padding: 4px 8px;
+#custom-gammastep {
+    margin-left: 4px;
 }
 
-/* ── System Tray ─────────────────────────────────────────────────────────── */
+#custom-gammastep.attivo {
+    color: @state-warn;
+}
+
+#custom-gammastep.nonattivo {
+    color: @accent-blue;
+}
+
+#custom-battery.charging {
+    color: @state-ok;
+}
+
+#custom-battery.warning {
+    color: @state-warn;
+}
+
+#custom-battery.critical {
+    color: @state-crit;
+    animation: blink 1s infinite;
+}
+
+#custom-network.vpn {
+    color: @accent-blue;
+}
+
+@keyframes blink {
+    0%   { opacity: 1; }
+    50%  { opacity: 0.4; }
+    100% { opacity: 1; }
+}
+
+/* ── System Tray ────────────────────────────────────────────────────────── */
 #tray {
     margin-right: 4px;
 }
@@ -145,119 +177,67 @@ tooltip label {
     border-radius: 8px;
 }
 
-/* ── Menu a Tendina (Tray Context Menu / GTK Popups) ─────────────────────── */
-menu,
-#tray menu {
-    background-color: rgba(46, 52, 64, 0.96); /* Nord0 Polar Night */
-    border: 1px solid rgba(136, 192, 208, 0.30); /* Nord8 Frost Accent */
+/* ── Tooltips (GTK3 Popover) ────────────────────────────────────────────── */
+tooltip {
+    background-color: @bg-popup;
+    border-radius: 12px;
+    border: 1px solid @border-popup;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    padding: 10px;
+}
+
+tooltip label {
+    color: @fg-primary;
+    font-size: 13px;
+    padding: 4px 8px;
+}
+
+/* ── Menu Contestuali GTK (Tray & Popup) ────────────────────────────────── */
+menu {
+    background-color: @bg-popup;
+    border: 1px solid @border-popup;
     border-radius: 12px;
     padding: 6px;
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
 }
 
-menu menuitem,
-#tray menu menuitem {
+menu menuitem {
     background-color: transparent;
-    color: #ECEFF4;
+    color: @fg-primary;
     padding: 6px 12px;
     margin: 2px 0;
     border-radius: 8px;
     transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-menu menuitem:hover,
-#tray menu menuitem:hover {
-    background-color: rgba(136, 192, 208, 0.20); /* Nord8 Frost */
-    color: #88C0D0;
+menu menuitem:hover {
+    background-color: rgba(136, 192, 208, 0.20);
+    color: @accent-frost;
 }
 
-menu menuitem:disabled,
-#tray menu menuitem:disabled {
-    color: rgba(236, 239, 244, 0.35);
+menu menuitem:disabled {
+    color: @fg-disabled;
 }
 
-menu menuitem label,
-#tray menu menuitem label {
+menu menuitem label {
     color: inherit;
 }
 
-menu separator,
-#tray menu separator {
+menu separator {
     background-color: rgba(136, 192, 208, 0.20);
     min-height: 1px;
     margin: 4px 6px;
 }
 
-menu menuitem arrow,
-#tray menu menuitem arrow {
+menu menuitem arrow {
     color: inherit;
     min-width: 12px;
     min-height: 12px;
 }
 
 menu menuitem check,
-menu menuitem radio,
-#tray menu menuitem check,
-#tray menu menuitem radio {
+menu menuitem radio {
     min-width: 12px;
     min-height: 12px;
     margin-right: 8px;
-}
-
-/* ── Batteria (Stati Speciali) ───────────────────────────────────────────── */
-#battery.charging,
-#custom-battery.charging {
-    color: #A3BE8C; /* Nord14 Aurora Green */
-}
-
-#battery.warning,
-#custom-battery.warning {
-    color: #EBCB8B; /* Nord13 Aurora Yellow */
-}
-
-#battery.critical,
-#custom-battery.critical {
-    color: #BF616A; /* Nord11 Aurora Red */
-    animation: blink 1s infinite;
-}
-
-@keyframes blink {
-    0% { opacity: 1; }
-    50% { opacity: 0.4; }
-    100% { opacity: 1; }
-}
-
-/* ── Gammastep / Display Control ─────────────────────────────────────────── */
-#custom-gammastep {
-    margin-left: 4px;
-}
-
-#custom-gammastep.attivo {
-    color: #EBCB8B; /* Nord13 caldo per il filtro notturno */
-}
-
-#custom-gammastep.nonattivo {
-    color: #00A8FF;
-}
-
-/* ── Spotify Pop-up Bar (Inferiore) ──────────────────────────────────────── */
-window#waybar.bottombar {
-    background-color: transparent;
-    border: none;
-    box-shadow: none;
-}
-
-window#waybar.bottombar > box {
-    background-color: rgba(46, 52, 64, 0.92);
-    border: 1px solid rgba(136, 192, 208, 0.3);
-    border-radius: 20px;
-    margin: 2px 10px;
-    padding: 2px 16px;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
-}
-
-window#waybar.bottombar #mpris {
-    color: #ECEFF4;
-    padding: 0 8px;
-    font-weight: 600;
 }

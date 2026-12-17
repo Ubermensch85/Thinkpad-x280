@@ -51,7 +51,11 @@ def vlen(s):
 def resize_window(w, h):
     try:
         subprocess.run(
-            ["hyprctl", "--batch", f"dispatch resizeactive exact {w} {h} ; dispatch centerwindow"],
+            [
+                "hyprctl",
+                "eval",
+                f"hl.dispatch(hl.dsp.window.resize({{ x = {w}, y = {h} }})); hl.dispatch(hl.dsp.window.center())",
+            ],
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL,
             timeout=1,
@@ -68,12 +72,12 @@ def divider(w):
 BINDS_LEFT = [
     ("APP", [
         ("SUPER + RETURN",      "Kitty (terminale)"),
-        ("SUPER + B",           "Firefox HW Accel"),
-        ("SUPER + C",           "Librewolf HW Accel"),
-        ("SUPER + D",           "Rofi Drun (launcher)"),
-        ("SUPER + SHIFT + D",   "Rofi Run (comandi)"),
+        ("SUPER + B / C",       "Firefox / Librewolf HW"),
+        ("SUPER + G",           "GeForce NOW"),
+        ("SUPER + D / SHIFT+D", "Rofi Drun / Run"),
+        ("SUPER + V",           "Clipboard (cliphist)"),
         ("SUPER + N",           "Nemo (file manager)"),
-        ("SUPER + M",           "Nota (script Alacritty)"),
+        ("SUPER + M",           "Nota (scratchpad Kitty)"),
         ("SUPER + SHIFT + A",   "Ghostwriter (markdown)"),
         ("SUPER + S",           "Apostrophe (markdown)"),
         ("F9",                  "Edita Hyprland Config"),
@@ -82,16 +86,16 @@ BINDS_LEFT = [
         ("SUPER + F",           "Fullscreen"),
         ("SUPER + O",           "Toggle Float (centra/resize)"),
         ("SUPER + P",           "Pseudo Tiling"),
-        ("SUPER + W",           "Toggle display"),
+        ("SUPER + W",           "Toggle filtro display"),
         ("SUPER + A",           "Toggle Waybar"),
         ("SUPER + SHIFT + S",   "Sposta → special:magic"),
         ("SUPER + `",           "Toggle special:magic"),
-        ("SUPER + SHIFT + M",   "Toggle note (special)"),
+        ("SUPER + SHIFT + M",   "Toggle special:notes"),
     ]),
     ("SPOSTAMENTO", [
         ("SUPER + H/J/K/L",     "Sposta finestra (L/D/U/R)"),
-        ("SUPER + LMB drag",    "Trascina finestra"),
-        ("SUPER + RMB drag",    "Ridimensiona finestra"),
+        ("SUPER + ALT + HJKL",  "Sposta focus (L/D/U/R)"),
+        ("SUPER + LMB / RMB",   "Trascina / Ridimensiona"),
         ("SUPER + scroll",      "Workspace ±1"),
     ]),
 ]
@@ -110,17 +114,19 @@ BINDS_RIGHT = [
         ("SUPER + F12",         "DPMS on"),
     ]),
     ("SISTEMA", [
-        ("SUPER + Q",           "Chiudi finestra attiva"),
+        ("SUPER + Q / SHIFT+Q", "Chiudi / Kill finestra"),
+        ("SUPER + CTRL + L",    "Blocca schermo (hyprlock)"),
         ("SUPER + E",           "Esci da Hyprland"),
         ("SUPER + ESC",         "Reboot"),
         ("SUPER + DELETE",      "Poweroff"),
         ("SUPER + R",           "Ricarica config Hyprland"),
         ("SUPER + I",           "Controlla batteria (root)"),
-        ("SUPER + PRINT",       "Screenshot area (grimblast)"),
+        ("SUPER + PRINT",       "Screenshot area (hyprshot)"),
+        ("SUPER + SHIFT+PRINT", "Screenshot schermo"),
     ]),
     ("WORKSPACE", [
         ("SUPER + 1-9 / 0",     "Vai al workspace 1-10"),
-        ("SUPER + SHIFT + 1-9", "Sposta finestra → WS N"),
+        ("SUPER + SHIFT + 1-0", "Sposta finestra → WS N"),
     ]),
 ]
 
