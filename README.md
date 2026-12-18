@@ -38,7 +38,7 @@ Thinkpad-x280/
 │   ├── hypr/                           # Hyprland compositor (Lua config, hypridle, hyprlock, hyprsunset)
 │   ├── waybar/                         # Waybar status bar (config, stili, script)
 │   ├── zsh/                            # Shell ZSH (.zshrc, alias, prompt)
-│   └── config/                         # Configurazioni app utente (kitty, mpv, mako, mimeapps)
+│   └── config/                         # Configurazioni app utente (kitty, mpv, mako, mimeapps, yay)
 ├── scripts/
 │   ├── battery/                        # Script monitoraggio e alert stato batteria
 │   ├── streaming/                      # Script dirette PIP mpv (skytg24, telemia, bugalalla)
@@ -157,6 +157,7 @@ Dump della configurazione BIOS `N20ET74W (1.59)` e script di ripristino tramite 
 | `dotfiles/zsh/.zshrc` | `~/.zshrc` |
 | `dotfiles/config/kitty/` | `~/.config/kitty/` |
 | `dotfiles/config/mpv/` | `~/.config/mpv/` |
+| `dotfiles/config/yay/` | `~/.config/yay/` |
 | `scripts/battery/`, `system/`, `wayland/` | `~/.local/bin/` |
 | `scripts/streaming/*.sh` | `~/` |
 
@@ -166,7 +167,9 @@ Per ripristinare esattamente i pacchetti presenti su questo sistema:
 # 1. Pacchetti ufficiali Arch Linux
 sudo pacman -S --needed - < packages/pacman-explicit.txt
 
-# 2. Pacchetti AUR (tramite yay)
+# 2. Configurazione mirror AUR alternativo (vaur.butterfly.so) e pacchetti AUR
+yay -Y --aururl https://vaur.butterfly.so --aurrpcurl https://vaur.butterfly.so/rpc --save
+yay -Scc --aur
 yay -S --needed - < packages/aur-explicit.txt
 ```
 

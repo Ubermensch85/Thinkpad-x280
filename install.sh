@@ -45,6 +45,13 @@ install_user_dotfiles() {
         echo "  [+] Rofi configurato in ~/.config/rofi"
     fi
 
+    # Yay (AUR mirror vaur.butterfly.so)
+    if [ -d "$REPO_DIR/dotfiles/config/yay" ]; then
+        mkdir -p "$HOME/.config/yay"
+        cp -ru "$REPO_DIR/dotfiles/config/yay/"* "$HOME/.config/yay/"
+        echo "  [+] Yay (VAUR mirror) configurato in ~/.config/yay"
+    fi
+
     # Associazioni MIME (imv, Firefox Dev Edition, Nemo, Atril)
     if [ -f "$REPO_DIR/dotfiles/config/mimeapps.list" ]; then
         cp -u "$REPO_DIR/dotfiles/config/mimeapps.list" "$HOME/.config/mimeapps.list"
