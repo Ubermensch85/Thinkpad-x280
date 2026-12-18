@@ -139,8 +139,8 @@ user_pref("browser.tabs.crashReporting.sendReport", false);
 user_pref("browser.crashReports.unsubmittedCheck.autoSubmit2", false);
 
 // === OTTIMIZZAZIONE AUDIO & ANTI-CLIPPING ===
-// Scalatura moderata a 1.25 (+2 dB): garantisce volume adeguato senza la forte saturazione di 1.5
-user_pref("media.volume_scale", "1.25");
+// Normalizzazione a 1.0 (0 dB): evita saturazione e clipping digitale prima di PipeWire
+user_pref("media.volume_scale", "1.0");
 
 // === COLORI & PREVENZIONE PROBLEMI DI CONTRASTO / LEGGIBILITA SUI SITI WEB ===
 // Rispetta sempre i colori definiti dai siti web (1 = Mai sovrascrivere)
