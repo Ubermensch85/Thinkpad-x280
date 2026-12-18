@@ -58,7 +58,7 @@ Thinkpad-x280/
 I ThinkPad dispongono di controller di carica avanzati supportati dal kernel. Le soglie impostate preservano le celle al litio dall'usura prematura:
 - **`00-thresholds.conf`**: Imposta soglia di avvio ricarica a **75%** e arresto a **80%** (`START_CHARGE_THRESH_BAT0=75`, `STOP_CHARGE_THRESH_BAT0=80`). Se collegato alla corrente, il portatile alimenta il sistema senza mantenere la batteria al 100%.
 - **`10-battery.conf`**: Quando scollegato dalla rete, imposta il governor della CPU su `powersave`, `balance_power`, disabilita il boost termico (`CPU_BOOST=0`) e abilita `PCIE_ASPM` e runtime power management.
-- **`20-ac.conf`**: Sotto alimentazione AC, il sistema passa al profilo prestazioni massime (`balance_performance`, CPU boost attivo, risparmio energetico bus disattivato per latenza minima).
+- **`20-ac.conf`**: Sotto alimentazione AC, il sistema passa al profilo prestazioni massime (`balance_performance`, CPU boost e `CPU_HWP_DYN_BOOST` attivi, risparmio energetico bus disattivato per latenza minima), affiancato da **`thermald`** per la gestione termica attiva DPTF/RAPL sotto carico prolungato.
 
 ### 2. Scheda Video e Display (`etc/modprobe.d/i915.conf` e Kernel Boot)
 - **`enable_fbc=1`**: Attiva il *Framebuffer Compression* per ridurre i consumi energetici dello schermo.
