@@ -137,6 +137,7 @@ case "$choice" in
     2)
         echo ""
         echo "Per installare i file di sistema, eseguire manualmente:"
+        echo "  sudo cp -r $REPO_DIR/etc/greetd/* /etc/greetd/"
         echo "  sudo cp -r $REPO_DIR/etc/modprobe.d/* /etc/modprobe.d/"
         echo "  sudo cp -r $REPO_DIR/etc/udev/rules.d/* /etc/udev/rules.d/"
         echo "  sudo cp -r $REPO_DIR/etc/tlp.d/* /etc/tlp.d/"
