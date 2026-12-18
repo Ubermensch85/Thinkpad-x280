@@ -45,6 +45,13 @@ install_user_dotfiles() {
         echo "  [+] Rofi configurato in ~/.config/rofi"
     fi
 
+    # NetworkManager dmenu (menu rete Rofi per Waybar)
+    if [ -d "$REPO_DIR/dotfiles/config/networkmanager-dmenu" ]; then
+        mkdir -p "$HOME/.config/networkmanager-dmenu"
+        cp -ru "$REPO_DIR/dotfiles/config/networkmanager-dmenu/"* "$HOME/.config/networkmanager-dmenu/"
+        echo "  [+] networkmanager-dmenu configurato in ~/.config/networkmanager-dmenu"
+    fi
+
     # Yay (AUR mirror vaur.butterfly.so)
     if [ -d "$REPO_DIR/dotfiles/config/yay" ]; then
         mkdir -p "$HOME/.config/yay"

@@ -158,7 +158,8 @@
         "interval": 5,
         "format": "{}",
         "tooltip": true,
-        "on-click": "kitty --class kitty-nmtui -e nmtui"
+        "on-click": "networkmanager_dmenu",
+        "on-click-right": "nm-connection-editor"
     },
 
     "tray": {

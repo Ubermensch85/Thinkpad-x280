@@ -1,0 +1,168 @@
+/**
+ * ~/.config/rofi/network-menu.rasi
+ * Menu rete a tendina per Waybar (networkmanager_dmenu)
+ * Stile coerente con nord-card.rasi (Nord Frosted Glass + Electric Blue)
+ **/
+
+configuration {
+    show-icons:                  false;
+    disable-history:             true;
+    matching:                    "fuzzy";
+    hover-select:                true;
+    me-select-entry:             "";
+    me-accept-entry:             "MousePrimary";
+    click-to-exit:               true;
+}
+
+* {
+    font:                        "Inter Medium 10.5";
+    background:                  rgba(46, 52, 64, 0.94);    /* Nord0 */
+    background-alt:              rgba(59, 66, 82, 0.88);    /* Nord1 */
+    foreground:                  #ECEFF4;                   /* Nord6 */
+    selected:                    #00BFFF;                   /* Electric Blue */
+    frost:                       #88C0D0;                   /* Nord8 */
+    active:                      #00D4FF;
+    urgent:                      #BF616A;                   /* Nord11 */
+}
+
+window {
+    transparency:                "real";
+    location:                    north east;
+    anchor:                      north east;
+    fullscreen:                  false;
+
+    width:                       360px;
+    x-offset:                    -12px;
+    y-offset:                    8px;
+
+    enabled:                     true;
+    border-radius:               16px;
+    cursor:                      "default";
+    background-color:            transparent;
+    border:                      0px;
+}
+
+mainbox {
+    enabled:                     true;
+    spacing:                     8px;
+    padding:                     14px;
+    background-color:            @background;
+    orientation:                 vertical;
+    children:                    [ "inputbar", "message", "listview" ];
+
+    border:                      1px;
+    border-radius:               16px;
+    border-color:                rgba(0, 191, 255, 0.45);
+}
+
+inputbar {
+    enabled:                     true;
+    spacing:                     8px;
+    padding:                     8px 12px;
+    border-radius:               12px;
+    background-color:            @background-alt;
+    text-color:                  @foreground;
+    border:                      1px;
+    border-color:                rgba(136, 192, 208, 0.30);
+    orientation:                 horizontal;
+    children:                    [ "prompt", "entry" ];
+}
+
+prompt {
+    enabled:                     true;
+    background-color:            transparent;
+    text-color:                  @selected;
+    font:                        "Inter Bold 10.5";
+    vertical-align:              0.5;
+}
+
+entry {
+    enabled:                     true;
+    expand:                      true;
+    background-color:            transparent;
+    text-color:                  @foreground;
+    cursor:                      text;
+    placeholder:                 "Filtra o inserisci...";
+    placeholder-color:           rgba(236, 239, 244, 0.50);
+    vertical-align:              0.5;
+}
+
+listview {
+    enabled:                     true;
+    columns:                     1;
+    lines:                       10;
+    cycle:                       true;
+    dynamic:                     true;
+    scrollbar:                   false;
+    layout:                      vertical;
+    reverse:                     false;
+    fixed-height:                false;
+    fixed-columns:               true;
+
+    spacing:                     4px;
+    background-color:            transparent;
+    text-color:                  @foreground;
+    cursor:                      "default";
+}
+
+element {
+    enabled:                     true;
+    padding:                     8px 10px;
+    border-radius:               10px;
+    background-color:            transparent;
+    text-color:                  @foreground;
+    cursor:                      pointer;
+}
+
+element normal.normal,
+element alternate.normal {
+    background-color:            transparent;
+    text-color:                  @foreground;
+}
+
+element normal.active,
+element alternate.active {
+    background-color:            rgba(0, 191, 255, 0.12);
+    text-color:                  @active;
+}
+
+element normal.urgent,
+element alternate.urgent {
+    background-color:            @urgent;
+    text-color:                  @foreground;
+}
+
+element selected.normal,
+element selected.active {
+    background-image:            linear-gradient(to right, rgba(0, 168, 255, 0.28), rgba(136, 192, 208, 0.16));
+    border:                      1px;
+    border-color:                #00BFFF;
+    text-color:                  #FFFFFF;
+}
+
+element selected.urgent {
+    background-color:            @urgent;
+    text-color:                  #FFFFFF;
+}
+
+element-text {
+    font:                        "JetBrainsMono Nerd Font 9.5";
+    background-color:            transparent;
+    text-color:                  inherit;
+    cursor:                      inherit;
+    vertical-align:              0.5;
+    horizontal-align:            0.0;
+}
+
+message {
+    background-color:            transparent;
+}
+
+textbox {
+    padding:                     8px 12px;
+    border-radius:               10px;
+    background-color:            @background-alt;
+    text-color:                  @frost;
+    vertical-align:              0.5;
+    horizontal-align:            0.0;
+}
