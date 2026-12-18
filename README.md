@@ -25,7 +25,7 @@ Repository di backup, configurazione e documentazione tecnica per **Lenovo Think
 Thinkpad-x280/
 ├── README.md                           # Questa documentazione
 ├── etc/
-│   ├── greetd/                         # Display manager greetd (autologin Hyprland + fallback agreety)
+│   ├── greetd/                         # Display manager greetd (autologin continuo Hyprland)
 │   ├── modprobe.d/                     # Moduli kernel, parametri driver e blacklist
 │   ├── udev/rules.d/                   # Regole udev (lid switch, webcam, autosuspend USB)
 │   ├── tlp.d/                          # Gestione energetica TLP e soglie batteria
@@ -102,7 +102,7 @@ Gli alias/funzioni `skytg24`, `telemia` e `bugalalla` in `.zshrc` avviano le ris
 
 ### 7. Ecosistema Nativo Hyprland & Wayland (`dotfiles/hypr/`, `scripts/system/apply-wayland-migration.sh`)
 Per ridurre i consumi di RAM/batteria sull'X280 ed eliminare dipendenze X11/XWayland e GTK/KDE ridondanti, i componenti di sessione sono unificati sullo stack nativo Hyprland (`hyprtoolkit` + `systemd --user`), mantenendo **Atril** (PDF) e **Nemo** (file manager GUI):
-- **Autologin & Display Manager (`etc/greetd/config.toml`)**: `greetd` su `vt = 1` con `[initial_session]` su `/usr/bin/start-hyprland` (sessione logind `Class=user` anziché `greeter`) e fallback `[default_session]` su `agreety` in caso di logout o crash.
+- **Autologin & Display Manager (`etc/greetd/config.toml`)**: `greetd` su `vt = 1` con `[default_session]` su `/usr/bin/start-hyprland` (autologin diretto al boot e riavvio automatico immediato della sessione dopo `SUPER + E` / `hyprshutdown` senza richiesta credenziali).
 - **Servizi utente systemd (`systemctl --user`)**: `hyprpaper.service`, `hyprsunset.service`, `hyprpolkitagent.service` avviati automaticamente tramite `graphical-session.target` da `start-hyprland`.
 - **Launcher & Appunti**: `rofi` 2.1.2 (Wayland nativo, `dotfiles/config/rofi/nord-card.rasi` ispirato a `snes19xx/surface-dots` con banner wallpaper, pillole circolari e selezione Nord + Electric Blue su `SUPER + D` / `SUPER + SHIFT + D`) e `cliphist` integrato in `rofi -dmenu` (`SUPER + V`).
 - **Lockscreen**: `hyprlock` (`dotfiles/hypr/hyprlock.conf`, tema Nord + Electric Blue, blocco esclusivamente manuale con `SUPER + CTRL + L`; `hypridle.service` disabilitato).
